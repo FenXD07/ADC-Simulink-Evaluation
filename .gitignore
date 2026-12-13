@@ -1,0 +1,31 @@
+# Simulink cache & autosave
+slprj/
+*.slxc
+*.autosave
+*.slx.r20*
+
+# MATLAB backup
+*.asv
+*.m~
+
+# Thu muc luu do cu
+archives/
+_archive/
+
+# File tam khi bien dich LaTeX (van giu lai .tex va .pdf)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# File rac Windows / macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
