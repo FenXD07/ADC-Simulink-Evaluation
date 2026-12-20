@@ -1,0 +1,21 @@
+\chapter{Kiểm chứng mô hình cơ sở (T0)}
+
+Trước khi tiến hành các khảo sát nâng cao, mô hình \texttt{adc.slx} được kiểm chứng ở chế độ Baseline (kịch bản \texttt{run\_T0.m}) với độ phân giải $N = 8\text{ bit}$, tần số lấy mẫu $f_s = 10\text{ kHz}$, dải điện áp $[0, 3.3]\text{ V}$ và tín hiệu hình sin $x(t) = 1.65 + 1.2\sin(2\pi \cdot 1000\,t)\text{ V}$. Với cấu hình này, bước lượng tử lý thuyết là:
+\begin{equation}
+    \Delta = \frac{3.3}{2^8} = 0.012891\text{ V} = 12.89\text{ mV}, \qquad \frac{\Delta}{2} = 6.45\text{ mV}.
+\end{equation}
+
+Hai điều kiện kiểm tra tự động (\texttt{assert}) được áp đặt trong kịch bản \texttt{run\_T0.m}:
+\begin{enumerate}
+    \item Sai số lượng tử cực đại không vượt quá nửa bước lượng tử: $\max |x[n] - q[n]| \le \Delta/2$.
+    \item Toàn bộ mã đầu ra số nằm trong miền hợp lệ của ADC $8$-bit: $0 \le \text{code}[n] \le 255$.
+\end{enumerate}
+
+Hình~\ref{fig:t0} minh họa dạng sóng trong $2\text{ ms}$ đầu tiên (hai chu kỳ tín hiệu $1\text{ kHz}$). Trên toàn bộ $K = 1000$ mẫu đo được (\texttt{data\_T0.mat}), sai số lượng tử cực đại đạt $\max |x[n] - q[n]| = 6.4453\text{ mV}$ (chạm đúng biên $\Delta/2 = 6.4453\text{ mV}$ trong sai số số học dấu phẩy động), và mã đầu ra trải trong đoạn $[39, 216] \subset [0, 255]$ (phù hợp với biên độ $A_1 = 1.2\text{ V}$ trên nền $1.65\text{ V}$). Ở đồ thị trên, tín hiệu lượng tử hóa bậc thang $x_q[n]$ bám sát các điểm lấy mẫu $x[n]$ mà không có hiện tượng lệch pha, mất mẫu hay xén biên; ở đồ thị dưới, sai số lượng tử dao động hoàn toàn trong dải $\pm\Delta/2$, xác nhận bộ lượng tử làm tròn hoạt động đúng thiết kế và đủ tin cậy làm testbench cho các thí nghiệm \textbf{E1}--\textbf{E4}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{FIG0.png}
+    \caption{Kết quả kiểm chứng mô hình Baseline T0 ($N=8$, $f_s=10\text{ kHz}$): dạng sóng lấy mẫu -- lượng tử hóa (trên) và sai số lượng tử so với biên $\pm\Delta/2$ (dưới).}
+    \label{fig:t0}
+\end{figure}

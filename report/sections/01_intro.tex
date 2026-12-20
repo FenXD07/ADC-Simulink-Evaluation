@@ -1,0 +1,19 @@
+\chapter{Giới thiệu}
+
+\section{Đặt vấn đề}
+Chuyển đổi tương tự -- số (Analog-to-Digital Conversion, ADC) là mắt xích trung tâm kết nối thế giới vật lý liên tục với các hệ thống xử lý tín hiệu số hiện đại. Trên thực tế, chất lượng chuỗi thu nhận dữ liệu không chỉ phụ thuộc vào số bit danh định $N$ ghi trên thông số kỹ thuật của ADC, mà còn bị chi phối chặt chẽ bởi tần số lấy mẫu $f_s$, nhiễu nền đầu vào, độ khớp giữa biên độ tín hiệu với dải toàn thang (Full-Scale, FS), và đặc tính biên độ -- pha của bộ lọc chống chồng phổ (anti-aliasing filter) đặt phía trước ADC \cite{kester2005, razavi1995}.
+
+Việc đánh giá bằng mô phỏng mức hệ thống (system-level simulation) trên MATLAB/Simulink cho phép cô lập từng hiệu ứng phi lý tưởng và kiểm chứng trực quan các giới hạn vật lý mà không tốn chi phí phần cứng, đồng thời tạo cầu nối vững chắc giữa công thức lý thuyết và thiết kế mạch thực tế.
+
+\section{Mục tiêu và phạm vi nghiên cứu}
+Báo cáo tập trung xây dựng, kiểm chứng và khai thác mô hình Simulink \texttt{adc.slx} thông qua 5 thí nghiệm có hệ thống:
+\begin{itemize}
+    \item \textbf{T0 -- Kiểm chứng cơ sở (Baseline):} Đảm bảo bộ lượng tử $8$-bit tại $f_s = 10\text{ kHz}$ thỏa mãn giới hạn sai số $|\varepsilon| \le \Delta/2$ và dải mã đầu ra hợp lệ $[0, 2^N - 1]$.
+    \item \textbf{E1 -- Các bẫy lấy mẫu (Sampling Traps):} Minh họa hiện tượng alias ẩn từ nhiễu ngoài băng, bẫy pha tại đúng biên Nyquist ($f_s = 2f_0$), và sự hình thành gai phổ lượng tử khi lấy mẫu lặp pha so với rải pha.
+    \item \textbf{E2 -- Độ phân giải và trần nhiễu (Resolution vs. Noise Floor):} Khảo sát $N \in \{4, 6, 8, 10, 12\}$ trong hai môi trường (không nhiễu và có nhiễu nền $10\text{ mV}_{\text{RMS}}$) để chỉ ra sự bão hòa của \texttt{ENOB}.
+    \item \textbf{E3 -- Tối ưu dải động (Dynamic Range):} Quét biên độ tín hiệu từ $3.0\%\text{ FS}$ đến $139.4\%\text{ FS}$ nhằm định lượng vùng thiếu độ phân giải (under-range), vùng tối ưu và vùng bão hòa/xén đỉnh (clipping).
+    \item \textbf{E4 -- Đánh đổi bộ lọc chống chồng phổ (Anti-Aliasing Trade-off):} So sánh bốn cấu hình (\textit{Bypass}, \textit{Strict}, \textit{Moderate} và \textit{Oversampling}) về mức độ dập alias, suy hao biên độ và trễ pha tại tần số tín hiệu hữu ích.
+\end{itemize}
+
+\section{Cấu trúc báo cáo}
+Phần còn lại của báo cáo được tổ chức như sau: Chương 2 trình bày cơ sở lý thuyết và kiến trúc mô hình Simulink \texttt{adc.slx}; Chương 3 kiểm chứng mô hình baseline \textbf{T0}; Chương 4 phân tích chi tiết kết quả các thí nghiệm \textbf{E1}--\textbf{E4}; Chương 5 rút ra các khuyến nghị thiết kế cùng giới hạn của mô hình; và Chương 6 tóm lược kết luận cũng như hướng phát triển.

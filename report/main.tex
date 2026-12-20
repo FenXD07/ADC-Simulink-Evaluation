@@ -1,0 +1,121 @@
+\documentclass[12pt,a4paper]{report}
+
+% --- Encoding & Ngôn ngữ tiếng Việt (tương thích pdfLaTeX trên Overleaf) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+
+% --- Bố cục trang chuẩn báo cáo HUST ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=3.0cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{4pt}
+
+% --- Toán học & Bảng biểu ---
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{siunitx}
+\sisetup{
+    output-decimal-marker = {.},
+    group-separator = {\,}
+}
+
+% --- Hình ảnh & Sơ đồ ---
+\usepackage{graphicx}
+% Hỗ trợ cả chạy trực tiếp từ repo local (../figures/png/) lẫn khi upload riêng thư mục report/ lên Overleaf
+\graphicspath{{figures/}{../figures/png/}}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc}
+
+% --- Header / Footer & Tiêu đề ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{ET2060 -- Báo cáo mô phỏng ADC mức hệ thống}}
+\fancyhead[R]{\small\textit{HUST -- SEEEE}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\headheight}{14.5pt}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\normalfont\LARGE\bfseries}{\thechapter.}{12pt}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{16pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{10pt}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{8pt}{}
+
+% --- Liên kết & Trích dẫn ---
+\usepackage{cite}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=blue]{hyperref}
+
+\begin{document}
+
+% ==================== TRANG BÌA CHUẨN HUST ====================
+\begin{titlepage}
+    \begin{center}
+        {\large \textbf{ĐẠI HỌC BÁCH KHOA HÀ NỘI}}\\[4pt]
+        {\large \textbf{TRƯỜNG ĐIỆN -- ĐIỆN TỬ (SEEEE)}}\\[1.2cm]
+
+        % Khung logo / chỗ đặt logo HUST nếu muốn chèn sau
+        \fbox{\parbox[c][2.2cm][c]{2.2cm}{\centering\small Logo\\HUST}}\\[1.5cm]
+
+        {\Large \textbf{BÁO CÁO BÀI TẬP LỚN}}\\[6pt]
+        {\large \textbf{HỌC PHẦN: ET2060}}\\[1.5cm]
+
+        \rule{\linewidth}{1.2pt}\\[10pt]
+        {\LARGE \textbf{MÔ PHỎNG VÀ ĐÁNH GIÁ QUÁ TRÌNH\\CHUYỂN ĐỔI TƯƠNG TỰ -- SỐ (ADC)\\MỨC HỆ THỐNG BẰNG MATLAB/SIMULINK}}\\[10pt]
+        \rule{\linewidth}{1.2pt}\\[2.2cm]
+
+        \begin{table}[H]
+            \centering
+            \renewcommand{\arraystretch}{1.4}
+            \begin{tabular}{rl}
+                \textbf{Giảng viên hướng dẫn:} & [Họ và tên giảng viên] \\
+                \textbf{Sinh viên thực hiện:}  & [Họ và tên sinh viên] \\
+                \textbf{MSSV:}                 & [Mã số sinh viên] \\
+                \textbf{Mã lớp học phần:}      & [Mã lớp ET2060] \\
+            \end{tabular}
+        \end{table}
+
+        \vfill
+        {\large Hà Nội, \today}
+    \end{center}
+\end{titlepage}
+
+% ==================== MỤC LỤC & DANH MỤC ====================
+\pagenumbering{roman}
+\input{sections/00_abstract}
+
+\tableofcontents
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{Danh sách hình vẽ}
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{Danh sách bảng biểu}
+\clearpage
+
+% ==================== NỘI DUNG CHÍNH ====================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{sections/01_intro}
+\input{sections/02_theory_model}
+\input{sections/03_t0_baseline}
+\input{sections/04_results}
+\input{sections/05_discussion}
+\input{sections/06_conclusion}
+
+% ==================== TÀI LIỆU THAM KHẢO ====================
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+
+\end{document}

@@ -1,0 +1,18 @@
+\chapter{Khuyến nghị thiết kế và Hạn chế của mô hình}
+
+\section{Các quy tắc thiết kế thực dụng rút ra từ mô phỏng}
+Tổng hợp từ năm thí nghiệm \textbf{T0}--\textbf{E4}, bốn nguyên tắc thực hành quan trọng khi thiết kế tầng thu nhận tín hiệu ADC bao gồm:
+\begin{enumerate}
+    \item \textbf{Luôn dự phòng biên an toàn cho tần số lấy mẫu và lọc trước khi số hóa:} Không chọn $f_s = 2f_{\max}$ vì bẫy pha (\textbf{E1b}) và không bao giờ kỳ vọng bộ lọc số có thể xử lý được alias đã gập vào băng tần cơ sở (\textbf{E1a}).
+    \item \textbf{Không nâng số bit $N$ vượt quá trần nhiễu tương tự:} Kết quả \textbf{E2} cho thấy khi nhiễu nền $10\text{ mV}_{\text{RMS}}$ tồn tại, việc nâng từ $8$-bit lên $12$-bit gần như không đem lại lợi ích ($\text{ENOB} \approx 6.08\text{ bit}$). Cần cải thiện nhiễu tầng khuếch đại tương tự (front-end) trước khi đầu tư ADC độ phân giải cao.
+    \item \textbf{Dự phòng biên độ dưới toàn thang thay vì đặt sát $100\%\text{ FS}$:} Theo \textbf{E3}, vận hành ở mức quá thấp làm lãng phí dải mã, nhưng đặt sát $100\%\text{ FS}$ dễ bị xén đỉnh cục bộ do nhiễu cộng. Trong các điểm đã đo, mức $A_1 = 1.50\text{ V}$ ($90.9\%\text{ FS}$, backoff $-0.83\text{ dB}$ trên dải $3.3\text{ V}$) đạt cân bằng tốt giữa \texttt{SINAD} ($39.71\text{ dB}$) và $0\%$ clipping.
+    \item \textbf{Ưu tiên kết hợp Oversampling với bộ lọc tương tự bậc thấp:} Thay vì dùng bộ lọc tương tự cắt gắt sát băng thông tín hiệu (gây méo biên độ và trễ pha lớn như \textit{Strict} trong \textbf{E4}), tăng $f_s$ lên $2.5$--$5$ lần cho phép nới $f_c$ của bộ lọc tương tự và dời phần lọc sắc sang miền số (bộ lọc FIR pha tuyến tính).
+\end{enumerate}
+
+\section{Hạn chế của mô hình hiện tại}
+Để đánh giá khách quan phạm vi áp dụng của kết quả mô phỏng, cần nêu rõ các giới hạn sau:
+\begin{itemize}
+    \item Khối \texttt{Ideal\_ADC} chưa mô hình hóa các phi tuyến tĩnh (INL/DNL, offset, gain error) cũng như sai số động như nhiễu pha xung nhịp (clock jitter) vốn quan trọng ở tần số cao.
+    \item Nguồn nhiễu được giả thiết là nhiễu trắng băng rộng lý tưởng, chưa bao gồm nhiễu $1/f$ hay nhiễu nguồn chuyển mạch thực tế.
+    \item Cấu hình \textit{Oversampling} trong \textbf{E4} mới dừng ở việc ngăn thành phần $800\text{ Hz}$ gập phổ, chưa tích hợp thêm khâu lọc số thông thấp và giảm tốc mẫu (decimation) để đưa tốc độ dữ liệu về $1000\text{ Hz}$.
+\end{itemize}

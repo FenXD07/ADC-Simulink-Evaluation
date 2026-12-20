@@ -1,0 +1,10 @@
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+
+Báo cáo trình bày quá trình xây dựng mô hình và đánh giá định lượng bộ chuyển đổi tương tự -- số (ADC) mức hệ thống bằng MATLAB/Simulink trong khuôn khổ học phần ET2060. Hệ thống mô phỏng (\texttt{adc.slx}) tích hợp nguồn tín hiệu đa tần, nhiễu trắng giới hạn băng tần, bộ lọc chống chồng phổ Butterworth bậc 2 và khối ADC lý tưởng có thể cấu hình linh hoạt thông qua \texttt{Model Workspace}.
+
+Chuỗi năm kịch bản thí nghiệm được thực hiện theo thứ tự từ kiểm chứng cơ sở đến phân tích đánh đổi thiết kế: kiểm chứng mô hình baseline \textbf{T0} ($8$-bit, $f_s = 10\text{ kHz}$), ba tình huống bẫy lấy mẫu \textbf{E1} (alias ẩn từ nhiễu ngoài băng, bẫy pha tại biên Nyquist $f_s = 2f_0$ và sự khác biệt giữa phân bố pha lặp lại với phân bố pha đều trong phổ lượng tử), khảo sát độ phân giải $N$ cùng hiện tượng bão hòa \texttt{ENOB} do nhiễu nền \textbf{E2}, tối ưu hóa dải động \textbf{E3}, và đánh đổi giữa bộ lọc chống chồng phổ gắt với kỹ thuật lấy mẫu dư (oversampling) \textbf{E4}.
+
+Kết quả mô phỏng đối chiếu sát với lý thuyết: khi có nhiễu nền $10\text{ mV}_{\text{RMS}}$, \texttt{ENOB} bão hòa quanh $6.08\text{ bit}$ ($\text{SINAD} \approx 38.37\text{ dB}$) từ độ phân giải $8$-bit trở lên dù tăng tới $12$-bit; dải động đạt đỉnh $\text{SINAD} = 40.84\text{ dB}$ ($\text{ENOB} = 6.49\text{ bit}$) tại $100\%\text{ FS}$ ($1.65\text{ V}$) nhưng bắt đầu bị xén nhẹ ($3.2\%$) do nhiễu cộng đỉnh, trong khi mức $1.50\text{ V}$ ($90.9\%\text{ FS}$) đạt $0\%$ clipping và $\text{ENOB} = 6.30\text{ bit}$; ở thí nghiệm lọc chống chồng phổ, tăng tần số lấy mẫu lên $2.5\text{ kHz}$ với $f_c = 250\text{ Hz}$ giúp giảm trễ pha từ $75.45^\circ$ (cấu hình lọc gắt $f_c = 120\text{ Hz}$) xuống còn $33.96^\circ$ đồng thời giữ biên độ tín hiệu $100\text{ Hz}$ gần nguyên vẹn ($0.790\text{ V}$ so với $0.800\text{ V}$).
+
+\clearpage
