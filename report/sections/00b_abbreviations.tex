@@ -1,0 +1,63 @@
+\chapter*{Ký hiệu và chữ viết tắt}
+\phantomsection
+\addcontentsline{toc}{chapter}{Ký hiệu và chữ viết tắt}
+
+\noindent\textbf{Chữ viết tắt}
+
+\vspace{4pt}
+\noindent{\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Viết tắt} & \textbf{Tiếng Anh} & \textbf{Tiếng Việt} \\
+    \midrule
+    ADC   & analog-to-digital converter              & bộ chuyển đổi tương tự -- số \\
+    DC    & direct current                           & thành phần một chiều \\
+    DNL   & differential nonlinearity                & sai số phi tuyến vi phân \\
+    ENOB  & effective number of bits                 & số bit hiệu dụng \\
+    FFT   & fast Fourier transform                   & biến đổi Fourier nhanh \\
+    FIR   & finite impulse response                  & đáp ứng xung có chiều dài hữu hạn \\
+    FS    & full-scale                               & toàn thang \\
+    INL   & integral nonlinearity                    & sai số phi tuyến tích phân \\
+    LSB   & least significant bit                    & bit có trọng số thấp nhất \\
+    OSR   & oversampling ratio                       & hệ số oversampling \\
+    RMS   & root mean square                         & giá trị hiệu dụng \\
+    RMSE  & root mean square error                   & sai số bình phương trung bình căn \\
+    S/H   & sample-and-hold                          & mạch lấy mẫu và giữ \\
+    SINAD & signal-to-noise and distortion ratio     & tỷ số tín hiệu trên nhiễu và méo tổng \\
+    SNR   & signal-to-noise ratio                    & tỷ số tín hiệu trên nhiễu \\
+    \bottomrule
+\end{tabular}
+}
+
+\vspace{3pt}
+\noindent{\footnotesize Dấu ``--'' (nếu có) biểu thị mục chỉ dùng chữ viết tắt hoặc tên tiếng Anh; quy ước bảng trình bày theo \cite{dangquanghieu2026}.}
+
+\vspace{12pt}
+\noindent\textbf{Thuật ngữ tiếng Anh giữ nguyên trong báo cáo}
+
+\vspace{4pt}
+\noindent{\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lp{0.68\textwidth}@{}}
+    \toprule
+    \textbf{Thuật ngữ} & \textbf{Ý nghĩa trong báo cáo} \\
+    \midrule
+    alias              & thành phần tần số giả bị chồng phổ vào băng cơ sở $[0, f_s/2]$ \\
+    amplitude backoff  & mức giảm biên độ tín hiệu dưới toàn thang (tính theo dB) \\
+    analog front-end   & tầng mạch tương tự phía trước ADC (khuếch đại, lọc, phối hợp) \\
+    baseline           & cấu hình cơ sở dùng để kiểm chứng ban đầu (\textbf{T0}) \\
+    clipping           & hiện tượng cắt phẳng đỉnh/đáy dạng sóng khi vượt biên $[V_{\min}, V_{\max}]$ \\
+    clock jitter       & nhiễu pha (sai lệch thời điểm) của xung nhịp lấy mẫu \\
+    closed-loop control & hệ thống điều khiển vòng kín \\
+    decimation         & khâu giảm tần số lấy mẫu sau bộ lọc số thông thấp \\
+    gain / offset      & sai số độ lợi / sai số dịch mức một chiều của ADC thực \\
+    oversampling       & kỹ thuật lấy mẫu ở tần số $f_s$ lớn hơn đáng kể so với tốc độ Nyquist \\
+    phase lag          & góc trễ pha ($-\arg\{H(j\Omega)\}$, đơn vị $^\circ$), phân biệt với trễ pha thời gian $\tau_p = -\arg\{H(j\Omega)\}/\Omega$ [s] \\
+    seed               & hạt giống khởi tạo bộ sinh số ngẫu nhiên \\
+    under-range        & vùng biên độ đầu vào quá thấp, sử dụng rất ít mã lượng tử \\
+    \bottomrule
+\end{tabular}
+}
+
+\clearpage

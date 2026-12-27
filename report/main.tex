@@ -52,6 +52,7 @@
 
 % --- Liên kết & Trích dẫn ---
 \usepackage{cite}
+\usepackage{needspace}
 \usepackage[colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=blue]{hyperref}
 
 \begin{document}
@@ -69,7 +70,7 @@
         {\large \textbf{HỌC PHẦN: ET2060}}\\[1.5cm]
 
         \rule{\linewidth}{1.2pt}\\[10pt]
-        {\LARGE \textbf{MÔ PHỎNG VÀ ĐÁNH GIÁ QUÁ TRÌNH\\CHUYỂN ĐỔI TƯƠNG TỰ -- SỐ (ADC)\\MỨC HỆ THỐNG BẰNG MATLAB/SIMULINK}}\\[10pt]
+        {\LARGE \textbf{MÔ PHỎNG VÀ ĐÁNH GIÁ QUÁ TRÌNH\\CHUYỂN ĐỔI TƯƠNG TỰ -- SỐ (ADC)\\MỨC HỆ THỐNG\\BẰNG MATLAB/SIMULINK}}\\[10pt]
         \rule{\linewidth}{1.2pt}\\[2.2cm]
 
         \begin{table}[H]
@@ -84,7 +85,7 @@
         \end{table}
 
         \vfill
-        {\large Hà Nội, \today}
+        {\large Hà Nội, ngày \the\day\ tháng \the\month\ năm \the\year}
     \end{center}
 \end{titlepage}
 
@@ -92,14 +93,17 @@
 \pagenumbering{roman}
 \input{sections/00_abstract}
 
-\tableofcontents
+{\setstretch{1.05}\tableofcontents}
 \clearpage
-\listoffigures
+\phantomsection
 \addcontentsline{toc}{chapter}{Danh sách hình vẽ}
+{\setstretch{1.15}\listoffigures}
 \clearpage
-\listoftables
-\addcontentsline{toc}{chapter}{Danh sách bảng biểu}
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh sách bảng}
+{\setstretch{1.15}\listoftables}
 \clearpage
+\input{sections/00b_abbreviations}
 
 % ==================== NỘI DUNG CHÍNH ====================
 \pagenumbering{arabic}
@@ -114,8 +118,9 @@
 
 % ==================== TÀI LIỆU THAM KHẢO ====================
 \clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
-\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
 
 \end{document}

@@ -3,7 +3,7 @@
 \section{Cơ sở lý thuyết}
 
 \subsection{Lấy mẫu và hiện tượng chồng phổ (Aliasing)}
-Theo định lý lấy mẫu Nyquist--Shannon, một tín hiệu liên tục giới hạn băng tần tại $f_{\max}$ có thể được khôi phục chính xác khi tần số lấy mẫu thỏa mãn $f_s > 2f_{\max}$ \cite{oppenheim2010}. Khi xuất hiện thành phần tần số $f_2 > f_s/2$ đi vào bộ lấy mẫu mà không được lọc đủ tốt, năng lượng của nó sẽ bị gập (fold) vào băng tần cơ sở $[0, f_s/2]$ tại tần số alias:
+Theo định lý lấy mẫu Nyquist--Shannon, một tín hiệu liên tục giới hạn băng tần tại $f_{\max}$ có thể được khôi phục chính xác khi tần số lấy mẫu thỏa mãn $f_s > 2f_{\max}$ \cite{oppenheim2010, dangquanghieu2026} (cần phân biệt \emph{tốc độ Nyquist} $2f_{\max}$ gắn với tín hiệu và \emph{tần số Nyquist} $f_N = f_s/2$ gắn với hệ thống lấy mẫu). Khi xuất hiện thành phần tần số $f_2 > f_s/2$ đi vào bộ lấy mẫu mà không được lọc đủ tốt, năng lượng của nó sẽ bị chồng phổ (gập phổ) vào băng cơ sở $[0, f_s/2]$ tại tần số alias:
 \begin{equation}
     f_{\text{alias}} = \left|\operatorname{mod}\!\left(f_2 + \frac{f_s}{2},\, f_s\right) - \frac{f_s}{2}\right|.
     \label{eq:alias}
@@ -11,12 +11,12 @@ Theo định lý lấy mẫu Nyquist--Shannon, một tín hiệu liên tục gi�
 Ngoài ra, ngay tại biên $f_s = 2f_0$, tín hiệu hình sin $x(t) = A\sin(2\pi f_0 t + \phi)$ cho chuỗi mẫu $x[n] = (-1)^n A\sin\phi$, do đó biên độ thu được phụ thuộc hoàn toàn vào góc pha $\phi$ và có thể triệt tiêu hoàn toàn khi $\phi = 0$.
 
 \subsection{Lượng tử hóa đều, SINAD và ENOB}
-Với ADC $N$-bit đơn cực làm việc trong dải $[V_{\min}, V_{\max}]$, bước lượng tử $\Delta$ (1 LSB) được xác định bởi:
+Với ADC $N$-bit đơn cực làm việc trong dải $[V_{\min}, V_{\max}]$, bước lượng tử $\Delta$ (một bit có trọng số thấp nhất -- least significant bit, LSB) được xác định bởi:
 \begin{equation}
     \Delta = \frac{V_{\max} - V_{\min}}{2^N}.
     \label{eq:delta}
 \end{equation}
-Trong vùng không bị xén biên (no clipping), sai số lượng tử của bộ làm tròn lý tưởng thỏa mãn $|x[n] - x_q[n]| \le \Delta/2$, và nếu sai số phân bố đều trên $[-\Delta/2, \Delta/2]$ thì công suất nhiễu lượng tử xấp xỉ $\sigma_q^2 = \Delta^2/12$ \cite{kester2005}.
+Trong vùng không bị clipping, sai số lượng tử của bộ làm tròn lý tưởng thỏa mãn $|x[n] - x_q[n]| \le \Delta/2$, và nếu sai số phân bố đều trên $[-\Delta/2, \Delta/2]$ thì công suất nhiễu lượng tử xấp xỉ $\sigma_q^2 = \Delta^2/12$ \cite{kester2005}.
 
 Theo chuẩn IEEE Std 1241 \cite{ieee1241}, tỷ số tín hiệu trên nhiễu và méo tổng (\texttt{SINAD}) và số bit hiệu dụng (\texttt{ENOB}) được tính từ chuỗi đầu ra lượng tử hóa $q[n]$ so với tín hiệu chuẩn $x_{\text{ref}}[n]$:
 \begin{equation}
@@ -27,12 +27,12 @@ Theo chuẩn IEEE Std 1241 \cite{ieee1241}, tỷ số tín hiệu trên nhiễu 
     \text{ENOB}\text{ [bit]} = \frac{\text{SINAD} - 1.76}{6.02}.
     \label{eq:enob}
 \end{equation}
-Đối với sóng sin lý tưởng biên độ $A_1$ nhỏ hơn biên độ toàn thang $A_{\text{FS}} = (V_{\max} - V_{\min})/2$ (mà không có nhiễu ngoài và không bị clipping), \texttt{SINAD} lý thuyết cần cộng thêm phần suy hao biên độ (amplitude backoff):
+Đối với sóng sin lý tưởng biên độ $A_1$ nhỏ hơn biên độ toàn thang $A_{\text{FS}} = (V_{\max} - V_{\min})/2$ (mà không có nhiễu ngoài và không bị clipping), \texttt{SINAD} lý thuyết cần cộng thêm phần amplitude backoff (mức giảm biên độ dự phòng dưới toàn thang):
 \begin{equation}
     \text{SINAD}_{\text{theory}}(N, A_1) = 6.02N + 1.76 + 20\log_{10}\!\left(\frac{A_1}{A_{\text{FS}}}\right).
     \label{eq:sinad_theory}
 \end{equation}
-Khi có thêm nhiễu trắng nền với điện áp hiệu dụng $\sigma_n$, tỷ số tín hiệu trên nhiễu giới hạn bởi nhiễu tương tự là:
+Khi có thêm nhiễu trắng nền với giá trị hiệu dụng $\sigma_n$ (root mean square, RMS), tỷ số tín hiệu trên nhiễu (signal-to-noise ratio, SNR) bị giới hạn bởi nhiễu tương tự là:
 \begin{equation}
     \text{SNR}_{\text{noise}} = 20\log_{10}\!\left(\frac{A_1}{\sqrt{2}\,\sigma_n}\right).
     \label{eq:snr_noise}
@@ -40,12 +40,12 @@ Khi có thêm nhiễu trắng nền với điện áp hiệu dụng $\sigma_n$, 
 Trong mô hình Simulink sử dụng khối \textit{Band-Limited White Noise} với thông số công suất phổ \texttt{noisePower} và thời gian lấy mẫu \texttt{noiseTs}, phương sai nhiễu rời rạc là $\sigma_n^2 = \texttt{noisePower} / \texttt{noiseTs}$. Với $\texttt{noisePower} = 10^{-9}$ và $\texttt{noiseTs} = 10^{-5}\text{ s}$, ta thu được $\sigma_n = \sqrt{10^{-4}} = 10\text{ mV}_{\text{RMS}}$.
 
 \subsection{Đáp ứng bộ lọc chống chồng phổ Butterworth bậc 2}
-Hàm truyền biên độ và độ trễ pha của bộ lọc thông thấp tương tự Butterworth bậc 2 với tần số cắt $f_c$ tại tần số $f$ (đặt $u = f/f_c$) lần lượt là:
+Do có dải thông phẳng cực đại nên bộ lọc Butterworth thường được chọn làm bộ lọc chống chồng phổ đặt trước ADC \cite{dangquanghieu2026}. Hàm truyền biên độ và góc trễ pha (\textit{phase lag}, đơn vị độ hoặc radian) của bộ lọc thông thấp tương tự Butterworth bậc 2 với tần số cắt 3-dB là $f_c$ tại tần số $f$ (đặt $u = f/f_c$) lần lượt là:
 \begin{equation}
     |H(j2\pi f)| = \frac{1}{\sqrt{1 + u^4}}, \qquad \varphi_{\text{lag}}(f) = \operatorname{atan2}\!\left(\sqrt{2}\,u,\, 1 - u^2\right).
     \label{eq:butter}
 \end{equation}
-Tần số cắt $f_c$ càng thấp giúp dập thành phần ngoài băng càng mạnh, nhưng đồng thời gây suy hao biên độ và tăng trễ pha ngay trong dải tần tín hiệu hữu ích.
+Lưu ý rằng $\varphi_{\text{lag}}(f) = -\arg\{H(j2\pi f)\}$ đo độ lệch pha của sóng sin, khác với đại lượng trễ pha thời gian $\tau_p(\Omega) = -\arg\{H(j\Omega)\}/\Omega$ tính bằng giây \cite{dangquanghieu2026}. Tần số cắt $f_c$ càng thấp giúp dập thành phần ngoài băng càng mạnh, nhưng đồng thời tăng độ suy giảm biên độ và góc trễ pha ngay trong dải tần tín hiệu hữu ích.
 
 \section{Kiến trúc mô hình Simulink (\texttt{adc.slx})}
 Mô hình chính được tổ chức theo cấu trúc tuyến tính mô phỏng chuỗi thu nhận tín hiệu thực tế (Hình~\ref{fig:block_diagram}). Toàn bộ tham số được lưu trong \texttt{Model Workspace} và được khởi tạo về trạng thái mặc định bằng hàm \texttt{reset\_adc.m} trước mỗi lần chạy nhằm đảm bảo khả năng tái lập kết quả.
@@ -71,21 +71,22 @@ Mô hình chính được tổ chức theo cấu trúc tuyến tính mô phỏng
         \draw[arr] (lpf) -- node[above, font=\scriptsize] {$x(t)$} (adc);
         \draw[arr] (adc) -- node[right, font=\scriptsize] {$q[n],\,\text{code}[n]$} (fft);
     \end{tikzpicture}
-    \caption{Sơ đồ khối hệ thống mô phỏng ADC trong Simulink (\texttt{adc.slx}).}
+    \caption[Sơ đồ khối hệ thống mô phỏng ADC (\texttt{adc.slx})]{Sơ đồ khối hệ thống mô phỏng ADC trong Simulink (\texttt{adc.slx}): luồng tín hiệu đi từ nguồn đa tần cộng nhiễu, qua bộ lọc chống chồng phổ bậc 2 rồi đến khối ADC và phân tích phổ (Nguồn: mô hình \texttt{adc.slx}).}
     \label{fig:block_diagram}
 \end{figure}
 
-Hàm hỗ trợ \texttt{sampling\_adc.m} chạy mô phỏng với bước tối đa \texttt{MaxStep = 1e-5} và thời gian dừng $(K-1)/f_s$ để thu đúng $K$ mẫu. Riêng trong thí nghiệm \textbf{E4}, tham số $t_{\text{bo}} = 0.1\text{ s}$ được sử dụng để loại bỏ đáp ứng quá độ ban đầu của bộ lọc Butterworth trước khi tính biên độ và góc pha.
+Hàm hỗ trợ \texttt{sampling\_adc.m} chạy mô phỏng với bước tối đa \texttt{MaxStep = 1e-5} và thời gian dừng $(K-1)/f_s$ để thu đúng $K$ mẫu. Riêng trong thí nghiệm \textbf{E4}, tham số $t_{\text{bo}} = 0.1\text{ s}$ được sử dụng để loại bỏ giai đoạn quá độ ban đầu của bộ lọc Butterworth trước khi tính biên độ và góc pha.
 
 \section{Bảng thông số cơ sở và cấu hình thí nghiệm}
 Bảng~\ref{tab:params} tổng hợp bộ tham số mặc định (Baseline) và các tham số thay đổi trong từng thí nghiệm.
 
 \begin{table}[H]
     \centering
-    \caption{Thông số Baseline và phạm vi quét của các kịch bản mô phỏng.}
+    \caption[Thông số Baseline và phạm vi quét các thí nghiệm]{Thông số Baseline và phạm vi quét của các kịch bản mô phỏng \textbf{T0} và \textbf{E1}--\textbf{E4} (Nguồn: \texttt{scripts/reset\_adc.m} và \texttt{scripts/run\_*.m}).}
     \label{tab:params}
     \renewcommand{\arraystretch}{1.2}
     \small
+    \resizebox{\textwidth}{!}{%
     \begin{tabular}{@{}lll@{}}
         \toprule
         \textbf{Kịch bản} & \textbf{Tham số chính} & \textbf{Mục đích đánh giá} \\
@@ -101,5 +102,6 @@ Bảng~\ref{tab:params} tổng hợp bộ tham số mặc định (Baseline) và
         \textbf{E3} & $N=8$, $f_1=970\text{ Hz}$, $\sigma_n=10\text{ mV}_{\text{RMS}}$, $A_1 \in [0.05, 2.30]\text{ V}$ & Tối ưu dải động và clipping \\
         \textbf{E4} & $N=12$, $f_1=100\text{ Hz}$ ($0.8\text{ V}$), $f_2=800\text{ Hz}$ ($0.4\text{ V}$), $t_{\text{bo}}=0.1\text{ s}$ & Đánh đổi lọc gắt vs. oversampling \\
         \bottomrule
-    \end{tabular}
+    \end{tabular}%
+    }
 \end{table}

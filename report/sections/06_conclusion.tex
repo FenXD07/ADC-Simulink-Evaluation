@@ -3,17 +3,17 @@
 \section{Kết luận}
 Báo cáo đã hoàn thành việc xây dựng, kiểm chứng và phân tích hệ thống mô phỏng ADC trên MATLAB/Simulink (\texttt{adc.slx}) thông qua chuỗi kịch bản tự động từ \textbf{T0} đến \textbf{E4}. Toàn bộ kết quả đo đạc phù hợp chặt chẽ với cơ sở lý thuyết về lấy mẫu, lượng tử hóa và bộ lọc tương tự:
 \begin{itemize}
-    \item Mô hình Baseline \textbf{T0} thỏa mãn chặt chẽ điều kiện sai số trên toàn bộ $K = 1000$ mẫu ($\max|x - q| = 6.4453\text{ mV} \le \Delta/2$) và miền mã $[39, 216] \subset [0, 255]$.
+    \item Mô hình baseline \textbf{T0} thỏa mãn chặt chẽ điều kiện sai số trên toàn bộ $K = 1000$ mẫu ($\max|x - q| = 6.4453\text{ mV} \le \Delta/2$) và miền mã $[39, 216] \subset [0, 255]$.
     \item Thí nghiệm \textbf{E1} làm rõ ba cạm bẫy kinh điển: alias ẩn tại $200\text{ Hz}$ từ nhiễu $800\text{ Hz}$, suy biến biên độ tại $f_s = 2f_0$, và sự khác biệt giữa gai hài lượng tử lặp pha ($1000\text{ Hz}$) với nền nhiễu phẳng rải pha ($970\text{ Hz}$).
     \item Thí nghiệm \textbf{E2} định lượng sự bão hòa \texttt{ENOB} tại $6.08\text{ bit}$ ($\text{SINAD} = 38.37\text{ dB}$, tiệm cận trần lý thuyết $38.57\text{ dB}$) khi có nhiễu nền $10\text{ mV}_{\text{RMS}}$.
-    \item Thí nghiệm \textbf{E3} xác lập điểm làm việc an toàn quanh $90.9\%\text{ FS}$ ($1.50\text{ V}$, $0\%$ clipping, $\text{ENOB} = 6.30\text{ bit}$) và cho thấy tốc độ sụp giảm nhanh của \texttt{SINAD} khi vượt quá toàn thang.
-    \item Thí nghiệm \textbf{E4} chứng minh hiệu quả của \textit{Oversampling} ($f_s = 2.5\text{ kHz}$, $f_c = 250\text{ Hz}$): giữ nguyên $98.7\%$ biên độ tín hiệu $100\text{ Hz}$, giảm trễ pha từ $75.45^\circ$ xuống $33.96^\circ$ và tránh hoàn toàn hiện tượng gập phổ đối với nhiễu $800\text{ Hz}$.
+    \item Thí nghiệm \textbf{E3} xác lập điểm làm việc an toàn đã khảo sát tại $90.9\%\text{ FS}$ ($1.50\text{ V}$, $0/1000$ mẫu clipping, $\text{ENOB} = 6.30\text{ bit}$) và cho thấy tốc độ sụp giảm nhanh của \texttt{SINAD} khi vượt quá toàn thang.
+    \item Thí nghiệm \textbf{E4} chứng minh hiệu quả của oversampling ($f_s = 2.5\text{ kHz}$, $f_c = 250\text{ Hz}$): giữ nguyên $98.7\%$ biên độ tín hiệu $100\text{ Hz}$, giảm góc trễ pha từ $75.45^\circ$ xuống $33.96^\circ$ và tránh hoàn toàn hiện tượng chồng phổ đối với nhiễu $800\text{ Hz}$.
 \end{itemize}
 
 \section{Hướng phát triển}
 Trong các bước tiếp theo, hệ thống mô phỏng có thể được mở rộng theo các hướng:
 \begin{enumerate}
-    \item Bổ sung các mô hình phi lý tưởng thực tế cho ADC như INL/DNL, clock jitter và hiện tượng rò điện tích của mạch giữ mẫu (S/H).
-    \item Tích hợp chuỗi lọc số FIR và decimation sau ADC cho cấu hình \textit{Oversampling} ở \textbf{E4} để đánh giá trực tiếp độ tăng \texttt{ENOB} theo hệ số lấy mẫu dư (OSR).
-    \item So sánh đáp ứng pha của bộ lọc Butterworth với Chebyshev và Bessel để đánh giá tác động đến tín hiệu xung và vòng điều khiển kín.
+    \item Bổ sung các mô hình phi lý tưởng thực tế cho ADC như INL/DNL, clock jitter và hiện tượng rò điện tích của mạch lấy mẫu và giữ (sample-and-hold, S/H).
+    \item Tích hợp chuỗi lọc số FIR và decimation sau ADC cho cấu hình \textit{Oversampling} ở \textbf{E4} để đánh giá trực tiếp độ tăng \texttt{ENOB} theo hệ số oversampling (oversampling ratio, OSR).
+    \item So sánh đáp ứng pha của bộ lọc Butterworth với Chebyshev và Bessel để đánh giá tác động đến tín hiệu xung và closed-loop control (vòng điều khiển kín).
 \end{enumerate}

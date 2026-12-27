@@ -1,19 +1,28 @@
 \chapter{Giới thiệu}
 
 \section{Đặt vấn đề}
-Chuyển đổi tương tự -- số (Analog-to-Digital Conversion, ADC) là mắt xích trung tâm kết nối thế giới vật lý liên tục với các hệ thống xử lý tín hiệu số hiện đại. Trên thực tế, chất lượng chuỗi thu nhận dữ liệu không chỉ phụ thuộc vào số bit danh định $N$ ghi trên thông số kỹ thuật của ADC, mà còn bị chi phối chặt chẽ bởi tần số lấy mẫu $f_s$, nhiễu nền đầu vào, độ khớp giữa biên độ tín hiệu với dải toàn thang (Full-Scale, FS), và đặc tính biên độ -- pha của bộ lọc chống chồng phổ (anti-aliasing filter) đặt phía trước ADC \cite{kester2005, razavi1995}.
+Bộ chuyển đổi tương tự -- số (analog-to-digital converter, ADC) là mắt xích trung tâm kết nối tín hiệu vật lý liên tục với các hệ thống xử lý số hiện đại \cite{dangquanghieu2026}. Trên thực tế, số bit danh định $N$ trong thông số kỹ thuật chưa đủ để phản ánh chất lượng toàn chuỗi thu nhận dữ liệu. Độ chính xác đo đạc còn bị chi phối bởi tần số lấy mẫu $f_s$, nhiễu nền đầu vào, biên độ tín hiệu so với dải toàn thang (full-scale, FS), và đáp ứng biên độ -- pha của bộ lọc chống chồng phổ \cite{kester2005, razavi1995}.
 
-Việc đánh giá bằng mô phỏng mức hệ thống (system-level simulation) trên MATLAB/Simulink cho phép cô lập từng hiệu ứng phi lý tưởng và kiểm chứng trực quan các giới hạn vật lý mà không tốn chi phí phần cứng, đồng thời tạo cầu nối vững chắc giữa công thức lý thuyết và thiết kế mạch thực tế.
+Nhiều lỗi thiết kế phát sinh khi người làm mạch chỉ dựa vào công thức lý tưởng mà bỏ qua sự tương tác giữa các yếu tố phi lý tưởng này. Mô phỏng mức hệ thống trên MATLAB/Simulink cho phép cô lập từng hiệu ứng với chi phí thấp. Cách tiếp cận này cũng giúp kiểm chứng trực quan các giới hạn vật lý trước khi chế tạo phần cứng.
 
-\section{Mục tiêu và phạm vi nghiên cứu}
-Báo cáo tập trung xây dựng, kiểm chứng và khai thác mô hình Simulink \texttt{adc.slx} thông qua 5 thí nghiệm có hệ thống:
+\section{Mục tiêu, phạm vi và giới hạn}
+Báo cáo xây dựng, kiểm chứng và khai thác mô hình Simulink \texttt{adc.slx} thông qua năm kịch bản thí nghiệm:
 \begin{itemize}
-    \item \textbf{T0 -- Kiểm chứng cơ sở (Baseline):} Đảm bảo bộ lượng tử $8$-bit tại $f_s = 10\text{ kHz}$ thỏa mãn giới hạn sai số $|\varepsilon| \le \Delta/2$ và dải mã đầu ra hợp lệ $[0, 2^N - 1]$.
-    \item \textbf{E1 -- Các bẫy lấy mẫu (Sampling Traps):} Minh họa hiện tượng alias ẩn từ nhiễu ngoài băng, bẫy pha tại đúng biên Nyquist ($f_s = 2f_0$), và sự hình thành gai phổ lượng tử khi lấy mẫu lặp pha so với rải pha.
-    \item \textbf{E2 -- Độ phân giải và trần nhiễu (Resolution vs. Noise Floor):} Khảo sát $N \in \{4, 6, 8, 10, 12\}$ trong hai môi trường (không nhiễu và có nhiễu nền $10\text{ mV}_{\text{RMS}}$) để chỉ ra sự bão hòa của \texttt{ENOB}.
-    \item \textbf{E3 -- Tối ưu dải động (Dynamic Range):} Quét biên độ tín hiệu từ $3.0\%\text{ FS}$ đến $139.4\%\text{ FS}$ nhằm định lượng vùng thiếu độ phân giải (under-range), vùng tối ưu và vùng bão hòa/xén đỉnh (clipping).
-    \item \textbf{E4 -- Đánh đổi bộ lọc chống chồng phổ (Anti-Aliasing Trade-off):} So sánh bốn cấu hình (\textit{Bypass}, \textit{Strict}, \textit{Moderate} và \textit{Oversampling}) về mức độ dập alias, suy hao biên độ và trễ pha tại tần số tín hiệu hữu ích.
+    \item \textbf{T0 -- Kiểm chứng baseline:} Xác nhận bộ lượng tử $8$-bit tại $f_s = 10\text{ kHz}$ thỏa mãn sai số $|\varepsilon| \le \Delta/2$ và dải mã hợp lệ $[0, 2^N - 1]$.
+    \item \textbf{E1 -- Các bẫy lấy mẫu:} Minh họa thành phần alias do chồng phổ từ nhiễu ngoài băng, bẫy pha tại biên Nyquist ($f_s = 2f_0$), và khác biệt giữa lấy mẫu lặp pha với rải pha trên phổ lượng tử.
+    \item \textbf{E2 -- Độ phân giải và trần nhiễu:} Quét $N \in \{4, 6, 8, 10, 12\}$ khi không nhiễu và khi có nhiễu nền $10\text{ mV}_{\text{RMS}}$ để định lượng sự bão hòa của số bit hiệu dụng (\texttt{ENOB}).
+    \item \textbf{E3 -- Tối ưu dải động:} Quét biên độ tín hiệu từ $3.0\%\text{ FS}$ đến $139.4\%\text{ FS}$ nhằm phân biệt vùng under-range (thiếu biên độ), vùng tối ưu và vùng clipping (cắt phẳng biên).
+    \item \textbf{E4 -- Đánh đổi bộ lọc chống chồng phổ:} So sánh bốn cấu hình (\textit{Bypass}, \textit{Strict}, \textit{Moderate} và \textit{Oversampling}) về mức dập nhiễu, độ suy giảm biên độ và góc trễ pha.
 \end{itemize}
 
+Phạm vi nghiên cứu tập trung vào khối ADC lý tưởng, bộ lọc tương tự Butterworth bậc 2 và nguồn nhiễu trắng giới hạn băng tần (một lần chạy ngẫu nhiên cho mỗi cấu hình có nhiễu). Các sai số tĩnh và động của phần cứng thực được ghi nhận ở phần hạn chế của mô hình.
+
 \section{Cấu trúc báo cáo}
-Phần còn lại của báo cáo được tổ chức như sau: Chương 2 trình bày cơ sở lý thuyết và kiến trúc mô hình Simulink \texttt{adc.slx}; Chương 3 kiểm chứng mô hình baseline \textbf{T0}; Chương 4 phân tích chi tiết kết quả các thí nghiệm \textbf{E1}--\textbf{E4}; Chương 5 rút ra các khuyến nghị thiết kế cùng giới hạn của mô hình; và Chương 6 tóm lược kết luận cũng như hướng phát triển.
+Phần còn lại của báo cáo gồm năm chương:
+\begin{itemize}
+    \item \textbf{Chương 2} trình bày cơ sở lý thuyết, kiến trúc mô hình \texttt{adc.slx} và bảng thông số.
+    \item \textbf{Chương 3} kiểm chứng độ tin cậy của mô hình cơ sở \textbf{T0}.
+    \item \textbf{Chương 4} phân tích chi tiết kết quả các thí nghiệm \textbf{E1}--\textbf{E4}.
+    \item \textbf{Chương 5} tổng hợp khuyến nghị thiết kế và nêu các hạn chế của mô hình.
+    \item \textbf{Chương 6} tóm lược kết luận chính và hướng phát triển tiếp theo.
+\end{itemize}
