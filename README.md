@@ -8,12 +8,12 @@ Mô phỏng và đánh giá quá trình chuyển đổi tương tự–số (ADC
 - `scripts/plot/`: Các script vẽ đồ thị chuẩn IEEE (`600 DPI`, `.tif`): `T0_plot.m`, `E1_plot.m` – `E4_plot.m`.
 - `data/`: Dữ liệu đo đạc `.csv` và `.mat`.
 - `figures/`: Đồ thị kết quả xuất ra (`.tif` 600 DPI), script chuyển đổi `tif_to_png.m` và ảnh `.png` trong `figures/png/`.
-- `report/`: Mã nguồn LaTeX và báo cáo PDF (đang cập nhật).
+- `report/`: Mã nguồn LaTeX báo cáo theo mẫu HUST.
 - `archives/`: Lưu trữ các script và kết quả cũ (được bỏ qua trong `.gitignore`).
 
 ## Nội dung thí nghiệm
 - **T0**: Kiểm chứng mô hình Baseline (`8-bit`, `10 kHz`, sai số lượng tử $\le \Delta/2$).
-- **E1**: Bẫy lấy mẫu (alias ẩn từ nhiễu ngoài băng, bẫy pha $f_s = 2f_0$, lấy mẫu đồng bộ vs không đồng bộ).
+- **E1**: Bẫy lấy mẫu (alias ẩn từ nhiễu ngoài băng, bẫy pha $f_s = 2f_0$, phổ lượng tử lặp pha vs rải pha).
 - **E2**: Ảnh hưởng của số bit $N$ và sự bão hòa `ENOB` khi có nhiễu nền ($10\text{ mV}_{\text{RMS}}$, `noisePower` = $10^{-9}$).
 - **E3**: Tối ưu dải động (mất độ phân giải ở biên độ nhỏ vs clipping và méo hài ở biên độ lớn).
 - **E4**: Đánh đổi thiết kế bộ lọc chống chồng phổ (lọc gắt gây trễ pha/suy hao vs oversampling).

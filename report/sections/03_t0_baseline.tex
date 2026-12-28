@@ -1,6 +1,6 @@
 \chapter{Kiểm chứng mô hình cơ sở (T0)}
 
-Trước khi tiến hành các khảo sát nâng cao, mô hình \texttt{adc.slx} được kiểm chứng ở chế độ Baseline (kịch bản \texttt{run\_T0.m}) với độ phân giải $N = 8\text{ bit}$, tần số lấy mẫu $f_s = 10\text{ kHz}$, dải điện áp $[0, 3.3]\text{ V}$ và tín hiệu hình sin $x(t) = 1.65 + 1.2\sin(2\pi \cdot 1000\,t)\text{ V}$. Với cấu hình này, bước lượng tử lý thuyết là:
+Trước khi tiến hành các khảo sát nâng cao, mô hình \texttt{adc.slx} được kiểm chứng ở chế độ baseline (kịch bản \texttt{run\_T0.m}) với độ phân giải $N = 8\text{ bit}$, tần số lấy mẫu $f_s = 10\text{ kHz}$, dải điện áp $[0, 3.3]\text{ V}$ và tín hiệu hình sin $x(t) = 1.65 + 1.2\sin(2\pi \cdot 1000\,t)\text{ V}$. Với cấu hình này, bước lượng tử lý thuyết là:
 \begin{equation}
     \Delta = \frac{3.3}{2^8} = 0.012891\text{ V} = 12.89\text{ mV}, \qquad \frac{\Delta}{2} = 6.45\text{ mV}.
 \end{equation}
@@ -20,7 +20,7 @@ Hình~\ref{fig:t0} minh họa dạng sóng trong $2\text{ ms}$ đầu tiên (hai
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.76\textwidth]{FIG0.png}
-    \caption[Kiểm chứng mô hình Baseline T0 ($N=8$, $f_s=10\text{ kHz}$)]{Kiểm chứng mô hình Baseline T0 ($N=8$, $f_s=10\text{ kHz}$): dạng sóng lượng tử bám sát mẫu đầu vào (trên) và toàn bộ sai số lượng tử nằm trong biên $\pm\Delta/2 = \pm 6.45\text{ mV}$ (dưới) (Nguồn: mô phỏng Simulink, \texttt{data\_T0.mat}).}
+    \includegraphics[width=0.65\textwidth]{FIG0.png}
+    \caption[Kiểm chứng mô hình baseline T0 ($N=8$, $f_s=10\text{ kHz}$)]{Kiểm chứng mô hình baseline T0 ($N=8$, $f_s=10\text{ kHz}$): dạng sóng lượng tử bám sát mẫu đầu vào (trên) và toàn bộ sai số lượng tử nằm trong biên $\pm\Delta/2 = \pm 6.45\text{ mV}$ (dưới) (Nguồn: mô phỏng Simulink, \texttt{data\_T0.mat}).}
     \label{fig:t0}
 \end{figure}

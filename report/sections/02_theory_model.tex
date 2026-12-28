@@ -2,7 +2,7 @@
 
 \section{Cơ sở lý thuyết}
 
-\subsection{Lấy mẫu và hiện tượng chồng phổ (Aliasing)}
+\subsection{Lấy mẫu và hiện tượng chồng phổ}
 Theo định lý lấy mẫu Nyquist--Shannon, một tín hiệu liên tục giới hạn băng tần tại $f_{\max}$ có thể được khôi phục chính xác khi tần số lấy mẫu thỏa mãn $f_s > 2f_{\max}$ \cite{oppenheim2010, dangquanghieu2026} (cần phân biệt \emph{tốc độ Nyquist} $2f_{\max}$ gắn với tín hiệu và \emph{tần số Nyquist} $f_N = f_s/2$ gắn với hệ thống lấy mẫu). Khi xuất hiện thành phần tần số $f_2 > f_s/2$ đi vào bộ lấy mẫu mà không được lọc đủ tốt, năng lượng của nó sẽ bị chồng phổ (gập phổ) vào băng cơ sở $[0, f_s/2]$ tại tần số alias:
 \begin{equation}
     f_{\text{alias}} = \left|\operatorname{mod}\!\left(f_2 + \frac{f_s}{2},\, f_s\right) - \frac{f_s}{2}\right|.

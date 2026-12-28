@@ -1,6 +1,6 @@
 \chapter{Kết quả mô phỏng và phân tích}
 
-\section{E1 -- Các bẫy lấy mẫu (Sampling Traps)}
+\section{E1 -- Các bẫy lấy mẫu}
 
 \subsection{E1a: Alias ẩn từ nhiễu ngoài băng}
 Kịch bản \textbf{E1a} sử dụng ADC $12$-bit với $f_s = 1000\text{ Hz}$ (tần số Nyquist $f_N = 500\text{ Hz}$) để lấy mẫu tín hiệu hữu ích $f_1 = 100\text{ Hz}$ ($A_1 = 1.0\text{ V}$) có cộng thêm thành phần nhiễu ngoài băng $f_2 = 800\text{ Hz}$ ($A_2 = 0.4\text{ V}$). Khi tắt bộ lọc chống chồng phổ (\texttt{filterOn = 0}), theo~\eqref{eq:alias}, thành phần $800\text{ Hz}$ bị chồng phổ về tần số:
@@ -21,7 +21,7 @@ Hình~\ref{fig:e1a} cho thấy sau khi số hóa, đỉnh alias tại $200\text{
 \subsection{E1b: Bẫy pha tại biên Nyquist ($f_s = 2f_0$)}
 Ở kịch bản \textbf{E1b}, tần số lấy mẫu được đặt đúng bằng hai lần tần số tín hiệu ($f_s = 2000\text{ Hz}$, $f_1 = 1000\text{ Hz}$, $A_1 = 1.2\text{ V}$). Hình~\ref{fig:e1b} so sánh hai trường hợp pha ban đầu khác nhau:
 \begin{itemize}
-    \item Khi $\phi_1 = 0\text{ rad}$, các thời điểm lấy mẫu rơi trúng các điểm đi qua mức DC $1.65\text{ V}$, khiến biên độ xoay chiều đo được suy biến hoàn toàn về $0.00\text{ V}$.
+    \item Khi $\phi_1 = 0\text{ rad}$, các thời điểm lấy mẫu rơi trúng các điểm đi qua mức DC $1.65\text{ V}$, khiến biên độ xoay chiều đo được suy biến về $0.00\text{ V}$ (sai số lượng tử cực nhỏ $\pm 0.40\text{ mV} \approx \pm 0.5\text{ LSB}$).
     \item Khi $\phi_1 = \pi/2\text{ rad}$, các mẫu rơi trúng đỉnh và đáy, khôi phục được biên độ $1.20\text{ V}$ nhưng chỉ dưới dạng sóng vuông đổi dấu thay phiên nhau.
 \end{itemize}
 Điều này khẳng định điều kiện thực hành phải lấy $f_s > 2f_{\max}$ (dư biên an toàn đáng kể) chứ không chọn sát $f_s = 2f_{\max}$.
@@ -29,7 +29,7 @@ Hình~\ref{fig:e1a} cho thấy sau khi số hóa, đỉnh alias tại $200\text{
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.86\textwidth]{FIG1B.png}
-    \caption[E1b: Bẫy pha tại biên Nyquist $f_s = 2f_0 = 2000\text{ Hz}$]{Hiệu ứng bẫy pha tại đúng biên Nyquist $f_s = 2f_0 = 2000\text{ Hz}$ (đường nét chấm vẽ tại pha $\phi = 0\text{ rad}$). Có thể thấy biên độ xoay chiều triệt tiêu hoàn toàn khi $\phi = 0\text{ rad}$ nhưng đạt cực đại $1.20\text{ V}$ khi $\phi = \pi/2\text{ rad}$ (Nguồn: mô phỏng Simulink, \texttt{data\_E1.mat}).}
+    \caption[E1b: Bẫy pha tại biên Nyquist $f_s = 2f_0 = 2000\text{ Hz}$]{Hiệu ứng bẫy pha tại đúng biên Nyquist $f_s = 2f_0 = 2000\text{ Hz}$ (đường nét chấm là tham chiếu liên tục $1\text{ kHz}$, đường nét đứt kèm vòng tròn rỗng vẽ tại pha $\phi = 0\text{ rad}$). Có thể thấy biên độ xoay chiều triệt tiêu khi $\phi = 0\text{ rad}$ nhưng đạt cực đại $1.20\text{ V}$ khi $\phi = \pi/2\text{ rad}$ (Nguồn: mô phỏng Simulink, \texttt{data\_E1.mat}).}
     \label{fig:e1b}
 \end{figure}
 
@@ -90,7 +90,7 @@ Kịch bản \textbf{E2} quét $N \in \{4, 6, 8, 10, 12\}$ với $A_1 = 1.2\text
 \needspace{6\baselineskip}
 Hai kết quả quan trọng cần lưu ý khi đối chiếu lý thuyết:
 \begin{enumerate}
-    \item \textbf{Chế độ không nhiễu:} \texttt{SINAD} tăng gần như tuyến tính $\approx 6.02\text{ dB/bit}$ và đạt $71.62\text{ dB}$ ($\text{ENOB} = 11.60\text{ bit}$) ở $N=12$. Độ lệch $\approx 0.4$--$0.5\text{ bit}$ so với $N$ xuất phát từ amplitude backoff (vì $A_1 = 1.2\text{ V} < A_{\text{FS}} = 1.65\text{ V}$ nên $20\log_{10}(1.2/1.65) = -2.77\text{ dB}$, khớp chính xác với~\eqref{eq:sinad_theory}). Lưu ý rằng trong chú giải của Hình~\ref{fig:e2}, đường nét đứt \textit{Ideal Theory} thực tế đã tính kèm phần backoff $-2.77\text{ dB}$ này.
+    \item \textbf{Chế độ không nhiễu:} \texttt{SINAD} tăng gần như tuyến tính $\approx 6.02\text{ dB/bit}$ và đạt $71.62\text{ dB}$ ($\text{ENOB} = 11.60\text{ bit}$) ở $N=12$. Độ lệch $\approx 0.4$--$0.5\text{ bit}$ so với $N$ xuất phát từ amplitude backoff (vì $A_1 = 1.2\text{ V} < A_{\text{FS}} = 1.65\text{ V}$ nên $20\log_{10}(1.2/1.65) = -2.77\text{ dB}$, khớp chính xác với~\eqref{eq:sinad_theory}).
     \item \textbf{Chế độ có nhiễu $10\text{ mV}_{\text{RMS}}$:} Theo~\eqref{eq:snr_noise}, trần nhiễu tương tự là:
     \begin{equation}
         \text{SNR}_{\text{noise}} = 20\log_{10}\!\left(\frac{1.2}{\sqrt{2}\cdot 0.01}\right) = 38.57\text{ dB}.
@@ -99,7 +99,7 @@ Hai kết quả quan trọng cần lưu ý khi đối chiếu lý thuyết:
 \end{enumerate}
 
 % ------------------------------------------------------------------
-\section{E3 -- Tối ưu hóa dải động (Dynamic Range)}
+\section{E3 -- Tối ưu hóa dải động}
 
 Kịch bản \textbf{E3} giữ cố định ADC $8$-bit, $f_1 = 970\text{ Hz}$ và nhiễu nền $10\text{ mV}_{\text{RMS}}$, đồng thời quét biên độ $A_1$ từ $0.05\text{ V}$ ($3.0\%\text{ FS}$) đến $2.30\text{ V}$ ($139.4\%\text{ FS}$). Kết quả định lượng nằm trong Bảng~\ref{tab:e3} và Hình~\ref{fig:e3a},~\ref{fig:e3b}.
 
@@ -182,14 +182,17 @@ Kịch bản \textbf{E4} khảo sát hỗn hợp tín hiệu $f_1 = 100\text{ Hz
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.86\textwidth]{FIG4B.png}
+    \includegraphics[width=0.70\textwidth]{FIG4B.png}
     \caption[E4: Dạng sóng xác lập minh họa suy giảm và góc trễ pha]{Dạng sóng miền thời gian ở giai đoạn xác lập ($t \in [200, 220]\text{ ms}$): cấu hình \textit{Strict Filter} ($f_c=120\text{ Hz}$) bị suy giảm đỉnh và dịch pha rõ rệt sang phải so với \textit{Oversampling} ($f_s=2.5\text{ kHz}$, $f_c=250\text{ Hz}$) và tham chiếu lý tưởng $100\text{ Hz}$ (Nguồn: mô phỏng Simulink, \texttt{data\_E4\_wave.mat}).}
     \label{fig:e4b}
 \end{figure}
 
 \needspace{5\baselineskip}
-Các giá trị đo đều khớp sát với đáp ứng tần số lý thuyết của bộ lọc Butterworth bậc 2 theo~\eqref{eq:butter} đến $3$ chữ số thập phân (chẳng hạn ở \textit{Strict} $f_c = 120\text{ Hz}$, lý thuyết cho $A_{100\text{Hz}} = 0.6571\text{ V}$ và góc trễ pha $75.46^\circ$ so với đo $0.6572\text{ V}$ và $75.45^\circ$). Từ đó rút ra sự đánh đổi rõ rệt:
+Các giá trị đo đều khớp sát đáp ứng lý thuyết Butterworth bậc 2 theo~\eqref{eq:butter}, với sai lệch tối đa dưới $0.0003\text{ V}$ về biên độ và $0.02^\circ$ về góc pha. Chẳng hạn ở \textit{Strict} ($f_c = 120\text{ Hz}$), lý thuyết cho $A_{100\text{Hz}} = 0.6571\text{ V}$, góc trễ pha $75.46^\circ$ so với đo $0.6572\text{ V}$, $75.45^\circ$. Từ đó rút ra sự đánh đổi rõ rệt:
 \begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \setlength{\parskip}{0pt}
+    \setlength{\topsep}{2pt}
     \item \textbf{Bypass:} Bảo toàn hoàn hảo tín hiệu $100\text{ Hz}$ ($0.8000\text{ V}$, lệch pha $0^\circ$) nhưng để lọt nguyên vẹn nhiễu alias tại $200\text{ Hz}$ ($0.4000\text{ V}$, bằng $50.0\%$ biên độ tín hiệu đầu vào $0.8\text{ V}$).
     \item \textbf{Strict ($f_c = 120\text{ Hz}$):} Bộ lọc dập thành phần alias rất tốt (còn $0.0092\text{ V}$, giảm $32.7\text{ dB}$ so với nhiễu đầu vào $0.4\text{ V}$, bằng $1.2\%$ biên độ tín hiệu đầu vào $0.8\text{ V}$). Tuy nhiên, cấu hình này gây độ suy giảm lớn tại $100\text{ Hz}$ ($0.6572\text{ V}$, mất $17.9\%$ so với $0.8\text{ V}$) và góc trễ pha nghiêm trọng ($75.45^\circ$), bất lợi cho closed-loop control (vòng điều khiển kín).
     \item \textbf{Moderate ($f_c = 200\text{ Hz}$):} Điểm cân bằng chấp nhận được khi giữ được $97.0\%$ biên độ đầu vào ($0.7761\text{ V}$), giảm góc trễ pha còn $43.30^\circ$ và kìm alias ở mức $0.0250\text{ V}$ (giảm $24.1\text{ dB}$ so với $0.4\text{ V}$; bằng $3.1\%$ biên độ tín hiệu đầu vào $0.8\text{ V}$ hoặc $3.2\%$ biên độ tín hiệu sau lọc).

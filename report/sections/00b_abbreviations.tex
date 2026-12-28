@@ -2,11 +2,12 @@
 \phantomsection
 \addcontentsline{toc}{chapter}{Ký hiệu và chữ viết tắt}
 
+{\setstretch{1.0}\setlength{\parskip}{0pt}
 \noindent\textbf{Chữ viết tắt}
 
-\vspace{4pt}
+\vspace{3pt}
 \noindent{\small
-\renewcommand{\arraystretch}{1.12}
+\renewcommand{\arraystretch}{1.04}
 \begin{tabular}{@{}lll@{}}
     \toprule
     \textbf{Viết tắt} & \textbf{Tiếng Anh} & \textbf{Tiếng Việt} \\
@@ -30,16 +31,13 @@
 \end{tabular}
 }
 
-\vspace{3pt}
-\noindent{\footnotesize Dấu ``--'' (nếu có) biểu thị mục chỉ dùng chữ viết tắt hoặc tên tiếng Anh; quy ước bảng trình bày theo \cite{dangquanghieu2026}.}
-
-\vspace{12pt}
+\vspace{10pt}
 \noindent\textbf{Thuật ngữ tiếng Anh giữ nguyên trong báo cáo}
 
-\vspace{4pt}
+\vspace{3pt}
 \noindent{\small
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular}{@{}lp{0.68\textwidth}@{}}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}lp{0.71\textwidth}@{}}
     \toprule
     \textbf{Thuật ngữ} & \textbf{Ý nghĩa trong báo cáo} \\
     \midrule
@@ -53,11 +51,12 @@
     decimation         & khâu giảm tần số lấy mẫu sau bộ lọc số thông thấp \\
     gain / offset      & sai số độ lợi / sai số dịch mức một chiều của ADC thực \\
     oversampling       & kỹ thuật lấy mẫu ở tần số $f_s$ lớn hơn đáng kể so với tốc độ Nyquist \\
-    phase lag          & góc trễ pha ($-\arg\{H(j\Omega)\}$, đơn vị $^\circ$), phân biệt với trễ pha thời gian $\tau_p = -\arg\{H(j\Omega)\}/\Omega$ [s] \\
+    phase lag          & góc trễ pha ($-\arg\{H(j\Omega)\}$, tính theo rad hoặc quy đổi sang độ $^\circ$), phân biệt với trễ pha thời gian $\tau_p = -\arg\{H(j\Omega)\}/\Omega$ [s] \\
     seed               & hạt giống khởi tạo bộ sinh số ngẫu nhiên \\
     under-range        & vùng biên độ đầu vào quá thấp, sử dụng rất ít mã lượng tử \\
     \bottomrule
 \end{tabular}
+}
 }
 
 \clearpage
