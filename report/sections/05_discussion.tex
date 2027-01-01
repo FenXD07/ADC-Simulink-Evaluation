@@ -3,6 +3,9 @@
 \section{Các quy tắc thiết kế thực dụng rút ra từ mô phỏng}
 Tổng hợp từ năm thí nghiệm \textbf{T0}--\textbf{E4}, bốn nguyên tắc thực hành khi thiết kế tầng thu nhận tín hiệu ADC gồm:
 \begin{enumerate}
+    \setlength{\itemsep}{1pt}
+    \setlength{\parskip}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{Luôn dự phòng biên an toàn cho tần số lấy mẫu và lọc trước khi số hóa:} Không chọn $f_s = 2f_{\max}$ vì bẫy pha (\textbf{E1b}). Đồng thời, không kỳ vọng bộ lọc số có thể xử lý được thành phần alias đã bị chồng phổ vào băng cơ sở (\textbf{E1a}).
     \item \textbf{Không nâng số bit $N$ vượt quá trần nhiễu tương tự:} Kết quả \textbf{E2} cho thấy khi có nhiễu nền $10\text{ mV}_{\text{RMS}}$, nâng từ $8$-bit lên $12$-bit hầu như không cải thiện \texttt{ENOB} (giữ quanh $6.08\text{ bit}$). Cần giảm nhiễu ở analog front-end trước khi chọn ADC độ phân giải cao.
     \item \textbf{Duy trì amplitude backoff dưới toàn thang thay vì đặt sát $100\%\text{ FS}$:} Theo \textbf{E3}, biên độ quá thấp làm lãng phí dải mã, nhưng đặt sát $100\%\text{ FS}$ dễ gây clipping do nhiễu cộng đỉnh. Trong các điểm đã đo, mức $A_1 = 1.50\text{ V}$ ($90.9\%\text{ FS}$, backoff $-0.83\text{ dB}$ trên dải $3.3\text{ V}$) đạt cân bằng tốt giữa \texttt{SINAD} ($39.71\text{ dB}$) và $0\%$ clipping.
@@ -12,15 +15,12 @@ Tổng hợp từ năm thí nghiệm \textbf{T0}--\textbf{E4}, bốn nguyên t�
 \section{Hạn chế của mô hình hiện tại}
 Để đánh giá khách quan phạm vi áp dụng của kết quả mô phỏng, cần lưu ý ba giới hạn chính:
 \begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \setlength{\parskip}{0pt}
+    \setlength{\parsep}{0pt}
     \item Khối \texttt{Ideal\_ADC} chưa mô phỏng các phi tuyến tĩnh như sai số phi tuyến tích phân (integral nonlinearity, INL), sai số phi tuyến vi phân (differential nonlinearity, DNL), sai số offset hay gain. Mô hình cũng chưa xét clock jitter (nhiễu pha xung nhịp), vốn quan trọng ở tần số cao.
     \item Nguồn nhiễu là nhiễu trắng băng rộng lý tưởng (một lần chạy cho mỗi cấu hình có nhiễu), chưa bao gồm nhiễu $1/f$ hay nhiễu nguồn chuyển mạch thực tế.
     \item Cấu hình \textit{Oversampling} ở \textbf{E4} mới dừng ở việc ngăn thành phần $800\text{ Hz}$ bị chồng phổ. Mô hình chưa tích hợp thêm khâu lọc số thông thấp và decimation (giảm tần số lấy mẫu) để đưa tốc độ dữ liệu về $1000\text{ Hz}$.
 \end{itemize}
 
 \vspace{10pt}
-\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-    \small\textbf{Ghi chú nhanh cho người thiết kế}\\[3pt]
-    \textbf{Đã biết:} Định lý lấy mẫu Nyquist, công thức lý tưởng $\text{SNR} = 6.02N + 1.76\text{ dB}$ và đáp ứng bộ lọc Butterworth bậc 2.\\
-    \textbf{Báo cáo bổ sung:} Kiểm chứng định lượng các ngưỡng gãy thực tế trên cùng một mô hình tái lập (\texttt{adc.slx}): bão hòa $\text{ENOB} \approx 6.08\text{ bit}$ tại nhiễu $10\text{ mV}_{\text{RMS}}$, sụt $14.25\text{ dB}$ khi vượt $9.1\%$ toàn thang, và giảm góc trễ pha từ $75.45^\circ$ xuống $33.96^\circ$ nhờ oversampling $2.5\times$.\\
-    \textbf{Hàm ý áp dụng:} Ưu tiên kiểm tra trần nhiễu tương tự, chừa amplitude backoff dưới toàn thang và dùng oversampling trước khi tăng số bit danh định hoặc tăng bậc bộ lọc tương tự.
-}}

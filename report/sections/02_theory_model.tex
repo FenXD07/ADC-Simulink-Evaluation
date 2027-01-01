@@ -3,7 +3,7 @@
 \section{Cơ sở lý thuyết}
 
 \subsection{Lấy mẫu và hiện tượng chồng phổ}
-Theo định lý lấy mẫu Nyquist--Shannon, một tín hiệu liên tục giới hạn băng tần tại $f_{\max}$ có thể được khôi phục chính xác khi tần số lấy mẫu thỏa mãn $f_s > 2f_{\max}$ \cite{oppenheim2010, dangquanghieu2026} (cần phân biệt \emph{tốc độ Nyquist} $2f_{\max}$ gắn với tín hiệu và \emph{tần số Nyquist} $f_N = f_s/2$ gắn với hệ thống lấy mẫu). Khi xuất hiện thành phần tần số $f_2 > f_s/2$ đi vào bộ lấy mẫu mà không được lọc đủ tốt, năng lượng của nó sẽ bị chồng phổ (gập phổ) vào băng cơ sở $[0, f_s/2]$ tại tần số alias:
+Theo định lý lấy mẫu Nyquist--Shannon, một tín hiệu liên tục giới hạn băng tần tại $f_{\max}$ có thể được khôi phục chính xác khi tần số lấy mẫu thỏa mãn $f_s > 2f_{\max}$ \cite{oppenheim2010, dangquanghieu2026}. Khi xuất hiện thành phần tần số $f_2 > f_s/2$ đi vào bộ lấy mẫu mà không được lọc đủ tốt, năng lượng của nó sẽ bị chồng phổ (gập phổ) vào băng cơ sở $[0, f_s/2]$ tại tần số alias:
 \begin{equation}
     f_{\text{alias}} = \left|\operatorname{mod}\!\left(f_2 + \frac{f_s}{2},\, f_s\right) - \frac{f_s}{2}\right|.
     \label{eq:alias}
@@ -42,7 +42,7 @@ Trong mô hình Simulink sử dụng khối \textit{Band-Limited White Noise} v�
 \subsection{Đáp ứng bộ lọc chống chồng phổ Butterworth bậc 2}
 Do có dải thông phẳng cực đại nên bộ lọc Butterworth thường được chọn làm bộ lọc chống chồng phổ đặt trước ADC \cite{dangquanghieu2026}. Hàm truyền biên độ và góc trễ pha (\textit{phase lag}, đơn vị độ hoặc radian) của bộ lọc thông thấp tương tự Butterworth bậc 2 với tần số cắt 3-dB là $f_c$ tại tần số $f$ (đặt $u = f/f_c$) lần lượt là:
 \begin{equation}
-    |H(j2\pi f)| = \frac{1}{\sqrt{1 + u^4}}, \qquad \varphi_{\text{lag}}(f) = \operatorname{atan2}\!\left(\sqrt{2}\,u,\, 1 - u^2\right).
+    |H(j2\pi f)| = \frac{1}{\sqrt{1 + u^4}}, \qquad \varphi_{\text{lag}}(f) = \operatorname{arctan2}\!\left(\sqrt{2}\,u,\, 1 - u^2\right).
     \label{eq:butter}
 \end{equation}
 Lưu ý rằng $\varphi_{\text{lag}}(f) = -\arg\{H(j2\pi f)\}$ đo độ lệch pha của sóng sin, khác với đại lượng trễ pha thời gian $\tau_p(\Omega) = -\arg\{H(j\Omega)\}/\Omega$ tính bằng giây \cite{dangquanghieu2026}. Tần số cắt $f_c$ càng thấp giúp dập thành phần ngoài băng càng mạnh, nhưng đồng thời tăng độ suy giảm biên độ và góc trễ pha ngay trong dải tần tín hiệu hữu ích.
@@ -71,7 +71,7 @@ Mô hình chính được tổ chức theo cấu trúc tuyến tính mô phỏng
         \draw[arr] (lpf) -- node[above, font=\scriptsize] {$x(t)$} (adc);
         \draw[arr] (adc) -- node[right, font=\scriptsize] {$q[n],\,\text{code}[n]$} (fft);
     \end{tikzpicture}
-    \caption[Sơ đồ khối hệ thống mô phỏng ADC (\texttt{adc.slx})]{Sơ đồ khối hệ thống mô phỏng ADC trong Simulink (\texttt{adc.slx}): luồng tín hiệu đi từ nguồn đa tần cộng nhiễu, qua bộ lọc chống chồng phổ bậc 2 rồi đến khối ADC và phân tích phổ (Nguồn: mô hình \texttt{adc.slx}).}
+    \caption[Sơ đồ khối hệ thống mô phỏng ADC (\texttt{adc.slx})]{Sơ đồ khối hệ thống mô phỏng ADC trong Simulink (\texttt{adc.slx}): luồng tín hiệu đi từ nguồn đa tần cộng nhiễu, qua bộ lọc chống chồng phổ bậc 2 rồi đến khối ADC và phân tích phổ.}
     \label{fig:block_diagram}
 \end{figure}
 
@@ -82,14 +82,14 @@ Bảng~\ref{tab:params} tổng hợp bộ tham số mặc định (Baseline) và
 
 \begin{table}[H]
     \centering
-    \caption[Thông số Baseline và phạm vi quét các thí nghiệm]{Thông số Baseline và phạm vi quét của các kịch bản mô phỏng \textbf{T0} và \textbf{E1}--\textbf{E4} (Nguồn: \texttt{scripts/reset\_adc.m} và \texttt{scripts/run\_*.m}).}
+    \caption[Thông số Baseline và phạm vi quét các thí nghiệm]{Thông số Baseline và phạm vi quét của các thí nghiệm mô phỏng \textbf{T0} và \textbf{E1}--\textbf{E4} (nguồn: \texttt{scripts/reset\_adc.m} và \texttt{scripts/run\_*.m}).}
     \label{tab:params}
     \renewcommand{\arraystretch}{1.2}
     \small
     \resizebox{\textwidth}{!}{%
     \begin{tabular}{@{}lll@{}}
         \toprule
-        \textbf{Kịch bản} & \textbf{Tham số chính} & \textbf{Mục đích đánh giá} \\
+        \textbf{Thí nghiệm} & \textbf{Tham số chính} & \textbf{Mục đích đánh giá} \\
         \midrule
         Baseline (\textbf{T0}) & $N=8$, $f_s=10\text{ kHz}$, $f_1=1\text{ kHz}$, $A_1=1.2\text{ V}$ & Kiểm chứng $|\varepsilon| \le \Delta/2$, mã $[0,255]$ \\
         & $V_{\text{bias}}=1.65\text{ V}$, $[V_{\min},V_{\max}]=[0,3.3]\text{ V}$, $K=1000$ & \\

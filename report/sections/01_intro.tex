@@ -1,12 +1,12 @@
 \chapter{Giới thiệu}
 
 \section{Đặt vấn đề}
-Bộ chuyển đổi tương tự -- số (analog-to-digital converter, ADC) là mắt xích trung tâm kết nối tín hiệu vật lý liên tục với các hệ thống xử lý số hiện đại \cite{dangquanghieu2026}. Trên thực tế, số bit danh định $N$ trong thông số kỹ thuật chưa đủ để phản ánh chất lượng toàn chuỗi thu nhận dữ liệu. Độ chính xác đo đạc còn bị chi phối bởi tần số lấy mẫu $f_s$, nhiễu nền đầu vào, biên độ tín hiệu so với dải toàn thang (full-scale, FS), và đáp ứng biên độ -- pha của bộ lọc chống chồng phổ \cite{kester2005, razavi1995}.
+Bộ chuyển đổi tương tự -- số (analog-to-digital converter, ADC) là mắt xích trung tâm kết nối tín hiệu vật lý liên tục với các hệ thống xử lý số hiện đại \cite{dangquanghieu2026}. Trên thực tế, số bit danh định $N$ trong thông số kỹ thuật chưa đủ để phản ánh chất lượng toàn chuỗi thu nhận dữ liệu. Độ chính xác đo đạc còn bị chi phối bởi tần số lấy mẫu $f_s$, nhiễu nền đầu vào, biên độ tín hiệu so với dải toàn thang (FS), và đáp ứng biên độ -- pha của bộ lọc chống chồng phổ \cite{kester2005, razavi1995}.
 
-Nhiều lỗi thiết kế phát sinh khi người làm mạch chỉ dựa vào công thức lý tưởng mà bỏ qua sự tương tác giữa các yếu tố phi lý tưởng này. Mô phỏng mức hệ thống trên MATLAB/Simulink cho phép cô lập từng hiệu ứng với chi phí thấp. Cách tiếp cận này cũng giúp kiểm chứng trực quan các giới hạn vật lý trước khi chế tạo phần cứng.
+Nhiều lỗi thiết kế phát sinh khi người làm mạch chỉ dựa vào công thức lý tưởng mà bỏ qua sự tương tác giữa các yếu tố phi lý tưởng này. Mô phỏng mức hệ thống trên MATLAB/Simulink cho phép cô lập từng tác động mà không tốn nhiều chi phí. Cách tiếp cận này cũng giúp kiểm chứng trực quan các giới hạn vật lý trước khi chế tạo phần cứng.
 
 \section{Mục tiêu, phạm vi và giới hạn}
-Báo cáo xây dựng, kiểm chứng và khai thác mô hình Simulink \texttt{adc.slx} thông qua năm kịch bản thí nghiệm:
+Báo cáo xây dựng, kiểm chứng và khai thác mô hình Simulink \texttt{adc.slx} thông qua năm thí nghiệm:
 \begin{itemize}
     \item \textbf{T0 -- Kiểm chứng baseline:} Xác nhận bộ lượng tử $8$-bit tại $f_s = 10\text{ kHz}$ thỏa mãn sai số $|\varepsilon| \le \Delta/2$ và dải mã hợp lệ $[0, 2^N - 1]$.
     \item \textbf{E1 -- Các bẫy lấy mẫu:} Minh họa thành phần alias do chồng phổ từ nhiễu ngoài băng, bẫy pha tại biên Nyquist ($f_s = 2f_0$), và khác biệt giữa lấy mẫu lặp pha với rải pha trên phổ lượng tử.

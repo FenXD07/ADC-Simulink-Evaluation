@@ -3,7 +3,7 @@
 \section{E1 -- Các bẫy lấy mẫu}
 
 \subsection{E1a: Alias ẩn từ nhiễu ngoài băng}
-Kịch bản \textbf{E1a} sử dụng ADC $12$-bit với $f_s = 1000\text{ Hz}$ (tần số Nyquist $f_N = 500\text{ Hz}$) để lấy mẫu tín hiệu hữu ích $f_1 = 100\text{ Hz}$ ($A_1 = 1.0\text{ V}$) có cộng thêm thành phần nhiễu ngoài băng $f_2 = 800\text{ Hz}$ ($A_2 = 0.4\text{ V}$). Khi tắt bộ lọc chống chồng phổ (\texttt{filterOn = 0}), theo~\eqref{eq:alias}, thành phần $800\text{ Hz}$ bị chồng phổ về tần số:
+Thí nghiệm \textbf{E1a} sử dụng ADC $12$-bit với $f_s = 1000\text{ Hz}$ (tần số Nyquist $f_N = 500\text{ Hz}$) để lấy mẫu tín hiệu hữu ích $f_1 = 100\text{ Hz}$ ($A_1 = 1.0\text{ V}$) có cộng thêm thành phần nhiễu ngoài băng $f_2 = 800\text{ Hz}$ ($A_2 = 0.4\text{ V}$). Khi tắt bộ lọc chống chồng phổ (\texttt{filterOn = 0}), theo~\eqref{eq:alias}, thành phần $800\text{ Hz}$ bị chồng phổ về tần số:
 \begin{equation}
     f_{\text{alias}} = |800 - 1000| = 200\text{ Hz},
 \end{equation}
@@ -12,14 +12,14 @@ với biên độ $0.4\text{ V}$ tương đương $20\log_{10}(0.4) \approx -7.9
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.86\textwidth]{FIG1A.png}
-    \caption[E1a: Alias ẩn tại $200\text{ Hz}$ từ nhiễu ngoài băng $800\text{ Hz}$]{Phổ biên độ (dBV) của tín hiệu sạch $f_1=100\text{ Hz}$ so với trường hợp có nhiễu ngoài băng $f_2=800\text{ Hz}$ tại $f_s=1000\text{ Hz}$. Đỉnh alias xuất hiện rõ tại $200\text{ Hz}$ ($\approx -8\text{ dBV}$), nằm lọt trong băng hợp lệ $[0, 500]\text{ Hz}$ (Nguồn: mô phỏng Simulink, \texttt{data\_E1.mat}).}
+    \caption[E1a: Alias ẩn tại $200\text{ Hz}$ từ nhiễu ngoài băng $800\text{ Hz}$]{Phổ biên độ (dBV) của tín hiệu sạch $f_1=100\text{ Hz}$ so với trường hợp có nhiễu ngoài băng $f_2=800\text{ Hz}$ tại $f_s=1000\text{ Hz}$.}
     \label{fig:e1a}
 \end{figure}
 
 Hình~\ref{fig:e1a} cho thấy sau khi số hóa, đỉnh alias tại $200\text{ Hz}$ nằm hoàn toàn trong dải tần hợp lệ $[0, 500]\text{ Hz}$ và không thể phân biệt được với một thành phần tín hiệu thật bằng bất kỳ bộ lọc số nào phía sau. Do đó, lọc chống chồng phổ tương tự bắt buộc phải thực hiện \emph{trước} khâu lấy mẫu.
 
 \subsection{E1b: Bẫy pha tại biên Nyquist ($f_s = 2f_0$)}
-Ở kịch bản \textbf{E1b}, tần số lấy mẫu được đặt đúng bằng hai lần tần số tín hiệu ($f_s = 2000\text{ Hz}$, $f_1 = 1000\text{ Hz}$, $A_1 = 1.2\text{ V}$). Hình~\ref{fig:e1b} so sánh hai trường hợp pha ban đầu khác nhau:
+Ở thí nghiệm \textbf{E1b}, tần số lấy mẫu được đặt đúng bằng hai lần tần số tín hiệu ($f_s = 2000\text{ Hz}$, $f_1 = 1000\text{ Hz}$, $A_1 = 1.2\text{ V}$). Hình~\ref{fig:e1b} so sánh hai trường hợp pha ban đầu khác nhau:
 \begin{itemize}
     \item Khi $\phi_1 = 0\text{ rad}$, các thời điểm lấy mẫu rơi trúng các điểm đi qua mức DC $1.65\text{ V}$, khiến biên độ xoay chiều đo được suy biến về $0.00\text{ V}$ (sai số lượng tử cực nhỏ $\pm 0.40\text{ mV} \approx \pm 0.5\text{ LSB}$).
     \item Khi $\phi_1 = \pi/2\text{ rad}$, các mẫu rơi trúng đỉnh và đáy, khôi phục được biên độ $1.20\text{ V}$ nhưng chỉ dưới dạng sóng vuông đổi dấu thay phiên nhau.
@@ -29,12 +29,12 @@ Hình~\ref{fig:e1a} cho thấy sau khi số hóa, đỉnh alias tại $200\text{
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.86\textwidth]{FIG1B.png}
-    \caption[E1b: Bẫy pha tại biên Nyquist $f_s = 2f_0 = 2000\text{ Hz}$]{Hiệu ứng bẫy pha tại đúng biên Nyquist $f_s = 2f_0 = 2000\text{ Hz}$ (đường nét chấm là tham chiếu liên tục $1\text{ kHz}$, đường nét đứt kèm vòng tròn rỗng vẽ tại pha $\phi = 0\text{ rad}$). Có thể thấy biên độ xoay chiều triệt tiêu khi $\phi = 0\text{ rad}$ nhưng đạt cực đại $1.20\text{ V}$ khi $\phi = \pi/2\text{ rad}$ (Nguồn: mô phỏng Simulink, \texttt{data\_E1.mat}).}
+    \caption[E1b: Bẫy pha tại biên Nyquist $f_s = 2f_0 = 2000\text{ Hz}$]{Hiệu ứng bẫy pha tại đúng biên Nyquist $f_s = 2f_0 = 2000\text{ Hz}$.}
     \label{fig:e1b}
 \end{figure}
 
 \subsection{E1c: Gai phổ lượng tử và kỹ thuật rải pha}
-Trong kịch bản \textbf{E1c} ($N = 8$, $f_s = 10\text{ kHz}$, $K = 1000$ mẫu, độ phân giải tần số $\Delta f = f_s/K = 10\text{ Hz}$), cả $f_1 = 1000\text{ Hz}$ ($100$ chu kỳ) lẫn $f_1 = 970\text{ Hz}$ ($97$ chu kỳ) đều chứa số nguyên chu kỳ trong cửa sổ FFT nên đều \emph{không bị rò phổ (spectral leakage)}. Tuy nhiên, Hình~\ref{fig:e1c} cho thấy hai phổ rất khác nhau:
+Trong thí nghiệm \textbf{E1c} ($N = 8$, $f_s = 10\text{ kHz}$, $K = 1000$ mẫu, độ phân giải tần số $\Delta f = f_s/K = 10\text{ Hz}$), cả $f_1 = 1000\text{ Hz}$ ($100$ chu kỳ) lẫn $f_1 = 970\text{ Hz}$ ($97$ chu kỳ) đều chứa số nguyên chu kỳ trong cửa sổ FFT nên đều \emph{không bị rò phổ (spectral leakage)}. Tuy nhiên, Hình~\ref{fig:e1c} cho thấy hai phổ rất khác nhau:
 \begin{itemize}
     \item Với $f_1 = 1000\text{ Hz}$, ta có $\gcd(1000, 10000) = 1000$, nên toàn bộ chuỗi $1000$ mẫu chỉ lặp đi lặp lại $10$ pha lấy mẫu giống hệt nhau. Sai số lượng tử mang tính tuần hoàn và tập trung năng lượng thành các gai hài rời rạc rất lớn trên phổ.
     \item Với $f_1 = 970\text{ Hz}$, ta có $\gcd(970, 10000) = 10$, tạo ra $1000$ pha lấy mẫu phân biệt trong cửa sổ quan sát. Sai số lượng tử mất tương quan (decorrelated) và trải đều thành nền nhiễu phẳng gần với giả thiết nhiễu trắng đều $\sigma_q^2 = \Delta^2/12$.
@@ -44,18 +44,18 @@ Chính vì vậy, các thí nghiệm đo \texttt{SINAD}/\texttt{ENOB} (\textbf{E
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.86\textwidth]{FIG1C.png}
-    \caption[E1c: Gai hài lượng tử lặp pha vs. nền nhiễu phẳng rải pha]{So sánh phổ đầu ra ADC $8$-bit tại $f_s = 10\text{ kHz}$: trường hợp $f_1 = 1000\text{ Hz}$ (lặp pha) tạo các gai hài lượng tử rời rạc nổi bật, trong khi $f_1 = 970\text{ Hz}$ (rải pha) phân tán sai số thành nền nhiễu phẳng (Nguồn: mô phỏng Simulink, \texttt{data\_E1.mat}).}
+    \caption[E1c: Gai hài lượng tử lặp pha vs. nền nhiễu phẳng rải pha]{So sánh phổ đầu ra ADC $8$-bit tại $f_s = 10\text{ kHz}$.}
     \label{fig:e1c}
 \end{figure}
 
 % ------------------------------------------------------------------
 \section{E2 -- Ảnh hưởng của số bit $N$ và sự bão hòa ENOB}
 
-Kịch bản \textbf{E2} quét $N \in \{4, 6, 8, 10, 12\}$ với $A_1 = 1.2\text{ V}$, $f_1 = 970\text{ Hz}$ trong hai chế độ: không nhiễu ($\sigma_n = 0$) và có nhiễu nền $\sigma_n = 10\text{ mV}_{\text{RMS}}$ (\texttt{noisePower = 1e-9}). Số liệu tổng hợp được trình bày ở Bảng~\ref{tab:e2} và minh họa trên Hình~\ref{fig:e2}.
+Thí nghiệm \textbf{E2} quét $N \in \{4, 6, 8, 10, 12\}$ với $A_1 = 1.2\text{ V}$, $f_1 = 970\text{ Hz}$ trong hai chế độ: không nhiễu ($\sigma_n = 0$) và có nhiễu nền $\sigma_n = 10\text{ mV}_{\text{RMS}}$ (\texttt{noisePower = 1e-9}). Số liệu tổng hợp được trình bày ở Bảng~\ref{tab:e2} và minh họa trên Hình~\ref{fig:e2}.
 
 \begin{table}[H]
     \centering
-    \caption[E2: Kết quả đo \texttt{SINAD} và \texttt{ENOB} theo độ phân giải $N$]{Kết quả đo $\Delta$, $\text{RMSE}_q = \sqrt{\frac{1}{K}\sum (x - q)^2}$, \texttt{SINAD} và \texttt{ENOB} theo độ phân giải $N$ trên $K = 1000$ mẫu (một lần chạy mô phỏng). Lưu ý sự bão hòa của \texttt{SINAD} quanh $38.37\text{ dB}$ từ $N = 8$ trở lên khi có nhiễu nền $10\text{ mV}_{\text{RMS}}$ (Nguồn: \texttt{data\_E2.csv}).}
+    \caption[E2: Kết quả đo \texttt{SINAD} và \texttt{ENOB} theo độ phân giải $N$]{Kết quả đo $\Delta$, $\text{RMSE}_q = \sqrt{\frac{1}{K}\sum (x - q)^2}$, \texttt{SINAD} và \texttt{ENOB} theo độ phân giải $N$ trên $K = 1000$ mẫu (một lần chạy mô phỏng). Lưu ý sự bão hòa của \texttt{SINAD} quanh $38.37\text{ dB}$ từ $N = 8$ trở lên khi có nhiễu nền $10\text{ mV}_{\text{RMS}}$ (nguồn: \texttt{data\_E2.csv}).}
     \label{tab:e2}
     \renewcommand{\arraystretch}{1.15}
     \small
@@ -83,7 +83,7 @@ Kịch bản \textbf{E2} quét $N \in \{4, 6, 8, 10, 12\}$ với $A_1 = 1.2\text
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.86\textwidth]{FIG2.png}
-    \caption[E2: Đặc tuyến \texttt{SINAD} theo số bit $N$ và sự bão hòa nhiễu]{Đặc tuyến \texttt{SINAD} theo số bit $N$: đường không nhiễu bám sát lý thuyết có backoff ($-2.77\text{ dB}$), trong khi đường có nhiễu $10\text{ mV}_{\text{RMS}}$ đi ngang từ $N = 8$ trở đi do chạm trần nhiễu nền (Nguồn: mô phỏng Simulink, \texttt{data\_E2.csv}).}
+    \caption[E2: Đặc tuyến \texttt{SINAD} theo số bit $N$ và sự bão hòa nhiễu]{Đặc tuyến \texttt{SINAD} theo số bit $N$: đường không nhiễu bám sát lý thuyết có backoff ($-2.77\text{ dB}$), trong khi đường có nhiễu $10\text{ mV}_{\text{RMS}}$ đi ngang từ $N = 8$ trở đi do chạm trần nhiễu nền.}
     \label{fig:e2}
 \end{figure}
 
@@ -95,17 +95,17 @@ Hai kết quả quan trọng cần lưu ý khi đối chiếu lý thuyết:
     \begin{equation}
         \text{SNR}_{\text{noise}} = 20\log_{10}\!\left(\frac{1.2}{\sqrt{2}\cdot 0.01}\right) = 38.57\text{ dB}.
     \end{equation}
-    Khi $N$ tăng từ $4$ lên $6\text{ bit}$, nhiễu lượng tử vẫn chi phối nên \texttt{SINAD} còn cải thiện đáng kể. Từ $N = 8\text{ bit}$ ($\Delta = 12.89\text{ mV}$, $\text{RMSE}_q = 3.69\text{ mV} < 10\text{ mV}_{\text{RMS}}$) trở đi, hệ thống rơi vào vùng \emph{bão hòa do nhiễu nền}: dù tăng lên $10$-bit hay $12$-bit làm sai số lượng tử riêng lẻ $\text{RMSE}_q$ (đo giữa $x$ đã có nhiễu và $q$) giảm xuống dưới $1\text{ mV}$, \texttt{SINAD} tổng (đo giữa $x_{\text{ref}}$ sạch và $q$) vẫn bị ghim tại $38.37\text{ dB}$ ($\text{ENOB} \approx 6.08\text{ bit}$). Lưu ý rằng số liệu ở chế độ có nhiễu đến từ một lần chạy mô phỏng duy nhất ($K = 1000$ mẫu), nên giá trị đo thực tế có thể dao động nhẹ theo seed nhiễu.
+    Khi $N$ tăng từ $4$ lên $6\text{ bit}$, nhiễu lượng tử vẫn chi phối nên \texttt{SINAD} còn cải thiện đáng kể. Từ $N = 8\text{ bit}$ ($\Delta = 12.89\text{ mV}$, $\text{RMSE}_q = 3.69\text{ mV} < 10\text{ mV}_{\text{RMS}}$) trở đi, hệ thống rơi vào vùng \emph{bão hòa do nhiễu nền}: dù tăng lên $10$-bit hay $12$-bit làm sai số lượng tử riêng lẻ $\text{RMSE}_q$ (đo giữa $x$ đã có nhiễu và $q$) giảm xuống dưới $1\text{ mV}$, \texttt{SINAD} tổng (đo giữa $x_{\text{ref}}$ sạch và $q$) vẫn bị ghim tại $38.37\text{ dB}$ ($\text{ENOB} \approx 6.08\text{ bit}$). 
 \end{enumerate}
 
 % ------------------------------------------------------------------
 \section{E3 -- Tối ưu hóa dải động}
 
-Kịch bản \textbf{E3} giữ cố định ADC $8$-bit, $f_1 = 970\text{ Hz}$ và nhiễu nền $10\text{ mV}_{\text{RMS}}$, đồng thời quét biên độ $A_1$ từ $0.05\text{ V}$ ($3.0\%\text{ FS}$) đến $2.30\text{ V}$ ($139.4\%\text{ FS}$). Kết quả định lượng nằm trong Bảng~\ref{tab:e3} và Hình~\ref{fig:e3a},~\ref{fig:e3b}.
+Thí nghiệm \textbf{E3} giữ cố định ADC $8$-bit, $f_1 = 970\text{ Hz}$ và nhiễu nền $10\text{ mV}_{\text{RMS}}$, đồng thời quét biên độ $A_1$ từ $0.05\text{ V}$ ($3.0\%\text{ FS}$) đến $2.30\text{ V}$ ($139.4\%\text{ FS}$). Kết quả nằm trong Bảng~\ref{tab:e3} và Hình~\ref{fig:e3a},~\ref{fig:e3b}.
 
 \begin{table}[H]
     \centering
-    \caption[E3: Khảo sát dải động theo biên độ đầu vào $A_1$]{Khảo sát dải động theo biên độ đầu vào $A_1$ trên $K = 1000$ mẫu (một lần chạy; tỷ lệ clipping tính trên $x < 0$ hoặc $x > 3.3\text{ V}$). Điểm $1.50\text{ V}$ đạt $0\%$ clipping, còn $1.65\text{ V}$ đạt đỉnh \texttt{SINAD} nhưng đã clipping nhẹ $3.2\%$ (Nguồn: \texttt{data\_E3.csv}).}
+    \caption[E3: Khảo sát dải động theo biên độ đầu vào $A_1$]{Khảo sát dải động theo biên độ đầu vào $A_1$ trên $K = 1000$ mẫu (một lần chạy; tỷ lệ clipping tính trên $x < 0$ hoặc $x > 3.3\text{ V}$). Điểm $1.50\text{ V}$ đạt $0\%$ clipping, còn $1.65\text{ V}$ đạt đỉnh \texttt{SINAD} nhưng đã clipping nhẹ $3.2\%$ (nguồn: \texttt{data\_E3.csv}).}
     \label{tab:e3}
     \renewcommand{\arraystretch}{1.15}
     \small
@@ -130,14 +130,14 @@ Kịch bản \textbf{E3} giữ cố định ADC $8$-bit, $f_1 = 970\text{ Hz}$ v
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.86\textwidth]{FIG3A.png}
-    \caption[E3: Đường cong dải động (\texttt{SINAD} và tỷ lệ clipping)]{Đường cong dải động: \texttt{SINAD} tăng dần đến đỉnh tại $1.65\text{ V}$ rồi sụp mạnh ngay khi tỷ lệ clipping vượt quá $0\%$ ở bên phải biên toàn thang (Nguồn: mô phỏng Simulink, \texttt{data\_E3.csv}).}
+    \caption[E3: Đường cong dải động (\texttt{SINAD} và tỷ lệ clipping)]{Đường cong dải động: \texttt{SINAD} tăng dần đến đỉnh tại $1.65\text{ V}$ rồi sụp mạnh ngay khi tỷ lệ clipping vượt quá $0\%$ ở bên phải biên toàn thang.}
     \label{fig:e3a}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{FIG3B.png}
-    \caption[E3: Dạng sóng clipping và histogram mã đầu ra]{Dạng sóng bị clipping tại $0\text{ V}$ và $3.3\text{ V}$ khi $A_1 = 2.00\text{ V}$ so với $1.50\text{ V}$ (trái) và histogram mã đầu ra cho thấy vùng under-range ($0.05\text{ V}$) chỉ dùng dải mã hẹp, còn vùng clipping ($2.00\text{ V}$) dồn mẫu về hai biên $0$ và $255$ (phải) (Nguồn: mô phỏng Simulink, \texttt{data\_E3\_wave.mat}).}
+    \caption[E3: Dạng sóng clipping và histogram mã đầu ra]{Dạng sóng bị clipping tại $0\text{ V}$ và $3.3\text{ V}$ khi $A_1 = 2.00\text{ V}$ so với $1.50\text{ V}$ (trái) và histogram mã đầu ra cho thấy vùng under-range ($0.05\text{ V}$) chỉ dùng dải mã hẹp, còn vùng clipping ($2.00\text{ V}$) dồn mẫu về hai biên $0$ và $255$ (phải).}
     \label{fig:e3b}
 \end{figure}
 
@@ -151,11 +151,11 @@ Kịch bản \textbf{E3} giữ cố định ADC $8$-bit, $f_1 = 970\text{ Hz}$ v
 % ------------------------------------------------------------------
 \section{E4 -- Đánh đổi thiết kế bộ lọc chống chồng phổ}
 
-Kịch bản \textbf{E4} khảo sát hỗn hợp tín hiệu $f_1 = 100\text{ Hz}$ ($0.8\text{ V}$) và nhiễu ngoài băng $f_2 = 800\text{ Hz}$ ($0.4\text{ V}$) với ADC $12$-bit qua bốn cấu hình: không lọc (\textit{Bypass}), lọc gắt (\textit{Strict}, $f_c = 120\text{ Hz}$), lọc vừa (\textit{Moderate}, $f_c = 200\text{ Hz}$) và oversampling kết hợp lọc thoáng (\textit{Oversamp}, $f_s = 2500\text{ Hz}$, $f_c = 250\text{ Hz}$). Sau khi loại bỏ $0.1\text{ s}$ giai đoạn quá độ ban đầu, biên độ và góc trễ pha (\textit{phase lag}) thu được trình bày ở Bảng~\ref{tab:e4}, đối chiếu cùng Hình~\ref{fig:e4a} và Hình~\ref{fig:e4b}.
+Thí nghiệm \textbf{E4} khảo sát hỗn hợp tín hiệu $f_1 = 100\text{ Hz}$ ($0.8\text{ V}$) và nhiễu ngoài băng $f_2 = 800\text{ Hz}$ ($0.4\text{ V}$) với ADC $12$-bit qua bốn cấu hình: không lọc (\textit{Bypass}), lọc gắt (\textit{Strict}, $f_c = 120\text{ Hz}$), lọc vừa (\textit{Moderate}, $f_c = 200\text{ Hz}$) và oversampling kết hợp lọc thoáng (\textit{Oversamp}, $f_s = 2500\text{ Hz}$, $f_c = 250\text{ Hz}$). Sau khi loại bỏ $0.1\text{ s}$ giai đoạn quá độ ban đầu, biên độ và góc trễ pha (\textit{phase lag}) thu được trình bày ở Bảng~\ref{tab:e4}, đối chiếu cùng Hình~\ref{fig:e4a} và Hình~\ref{fig:e4b}.
 
 \begin{table}[H]
     \centering
-    \caption[E4: So sánh bốn cấu hình lọc chống chồng phổ]{So sánh hiệu năng giữa bốn cấu hình lọc chống chồng phổ (dấu ``--'' ở cột $f_c$ của \textit{Bypass} biểu thị bộ lọc tắt; với \textit{Oversamp}, $800\text{ Hz}$ là thành phần gốc chưa bị chồng phổ vì $f_N = 1250\text{ Hz}$). Có thể thấy \textit{Oversamp} đồng thời đạt biên độ $100\text{ Hz}$ sát gốc nhất trong các cấu hình có lọc và góc trễ pha thấp nhất (Nguồn: \texttt{data\_E4.csv}).}
+    \caption[E4: So sánh bốn cấu hình lọc chống chồng phổ]{So sánh hiệu năng giữa bốn cấu hình lọc chống chồng phổ (dấu ``--'' ở cột $f_c$ của \textit{Bypass} biểu thị bộ lọc tắt; với \textit{Oversamp}, $800\text{ Hz}$ là thành phần gốc chưa bị chồng phổ vì $f_N = 1250\text{ Hz}$). Có thể thấy \textit{Oversamp} đồng thời đạt biên độ $100\text{ Hz}$ sát gốc nhất trong các cấu hình có lọc và góc trễ pha thấp nhất (nguồn: \texttt{data\_E4.csv}).}
     \label{tab:e4}
     \renewcommand{\arraystretch}{1.15}
     \small
@@ -176,14 +176,14 @@ Kịch bản \textbf{E4} khảo sát hỗn hợp tín hiệu $f_1 = 100\text{ Hz
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{FIG4A.png}
-    \caption[E4: Biểu đồ so sánh biên độ tín hiệu, alias và góc trễ pha]{So sánh bốn cấu hình lọc: biên độ tín hiệu $100\text{ Hz}$ và thành phần nhiễu alias/$800\text{ Hz}$ (trái), cùng góc trễ pha tại $100\text{ Hz}$ (phải). Cấu hình \textit{Strict} dập alias sâu nhất nhưng chịu góc trễ pha lớn nhất ($75.45^\circ$), còn \textit{Oversamp} giảm góc trễ pha xuống còn $33.96^\circ$ (Nguồn: mô phỏng Simulink, \texttt{data\_E4.csv}).}
+    \caption[E4: Biểu đồ so sánh biên độ tín hiệu, alias và góc trễ pha]{So sánh bốn cấu hình lọc: biên độ tín hiệu $100\text{ Hz}$ và thành phần nhiễu alias/$800\text{ Hz}$ (trái), cùng góc trễ pha tại $100\text{ Hz}$ (phải). Cấu hình \textit{Strict} dập alias sâu nhất nhưng chịu góc trễ pha lớn nhất ($75.45^\circ$), còn \textit{Oversamp} giảm góc trễ pha xuống còn $33.96^\circ$.}
     \label{fig:e4a}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.70\textwidth]{FIG4B.png}
-    \caption[E4: Dạng sóng xác lập minh họa suy giảm và góc trễ pha]{Dạng sóng miền thời gian ở giai đoạn xác lập ($t \in [200, 220]\text{ ms}$): cấu hình \textit{Strict Filter} ($f_c=120\text{ Hz}$) bị suy giảm đỉnh và dịch pha rõ rệt sang phải so với \textit{Oversampling} ($f_s=2.5\text{ kHz}$, $f_c=250\text{ Hz}$) và tham chiếu lý tưởng $100\text{ Hz}$ (Nguồn: mô phỏng Simulink, \texttt{data\_E4\_wave.mat}).}
+    \caption[E4: Dạng sóng xác lập minh họa suy giảm và góc trễ pha]{Dạng sóng miền thời gian ở giai đoạn xác lập ($t \in [200, 220]\text{ ms}$): cấu hình \textit{Strict Filter} ($f_c=120\text{ Hz}$) bị suy giảm đỉnh và dịch pha rõ rệt sang phải so với \textit{Oversampling} ($f_s=2.5\text{ kHz}$, $f_c=250\text{ Hz}$) và tham chiếu lý tưởng $100\text{ Hz}$.}
     \label{fig:e4b}
 \end{figure}
 
@@ -194,7 +194,7 @@ Các giá trị đo đều khớp sát đáp ứng lý thuyết Butterworth bậ
     \setlength{\parskip}{0pt}
     \setlength{\topsep}{2pt}
     \item \textbf{Bypass:} Bảo toàn hoàn hảo tín hiệu $100\text{ Hz}$ ($0.8000\text{ V}$, lệch pha $0^\circ$) nhưng để lọt nguyên vẹn nhiễu alias tại $200\text{ Hz}$ ($0.4000\text{ V}$, bằng $50.0\%$ biên độ tín hiệu đầu vào $0.8\text{ V}$).
-    \item \textbf{Strict ($f_c = 120\text{ Hz}$):} Bộ lọc dập thành phần alias rất tốt (còn $0.0092\text{ V}$, giảm $32.7\text{ dB}$ so với nhiễu đầu vào $0.4\text{ V}$, bằng $1.2\%$ biên độ tín hiệu đầu vào $0.8\text{ V}$). Tuy nhiên, cấu hình này gây độ suy giảm lớn tại $100\text{ Hz}$ ($0.6572\text{ V}$, mất $17.9\%$ so với $0.8\text{ V}$) và góc trễ pha nghiêm trọng ($75.45^\circ$), bất lợi cho closed-loop control (vòng điều khiển kín).
+    \item \textbf{Strict ($f_c = 120\text{ Hz}$):} Bộ lọc dập thành phần alias rất tốt (còn $0.0092\text{ V}$, giảm $32.7\text{ dB}$ so với nhiễu đầu vào $0.4\text{ V}$, bằng $1.2\%$ biên độ tín hiệu đầu vào $0.8\text{ V}$). Tuy nhiên, cấu hình này gây độ suy giảm lớn tại $100\text{ Hz}$ ($0.6572\text{ V}$, mất $17.9\%$ so với $0.8\text{ V}$) và góc trễ pha nghiêm trọng ($75.45^\circ$), bất lợi cho closed-loop control.
     \item \textbf{Moderate ($f_c = 200\text{ Hz}$):} Điểm cân bằng chấp nhận được khi giữ được $97.0\%$ biên độ đầu vào ($0.7761\text{ V}$), giảm góc trễ pha còn $43.30^\circ$ và kìm alias ở mức $0.0250\text{ V}$ (giảm $24.1\text{ dB}$ so với $0.4\text{ V}$; bằng $3.1\%$ biên độ tín hiệu đầu vào $0.8\text{ V}$ hoặc $3.2\%$ biên độ tín hiệu sau lọc).
     \item \textbf{Oversampling ($f_s = 2500\text{ Hz}$, $f_c = 250\text{ Hz}$):} Nhờ đẩy tần số Nyquist lên $1250\text{ Hz}$, thành phần nhiễu $800\text{ Hz}$ \emph{không còn bị chồng phổ} về $200\text{ Hz}$ (đã giảm $20.3\text{ dB}$ so với $0.4\text{ V}$ ngay qua bộ lọc tương tự và còn có thể lọc tiếp bằng bộ lọc số pha tuyến tính phía sau). Đồng thời, bộ lọc tương tự được nới lên $f_c = 250\text{ Hz}$ giúp giữ $98.7\%$ biên độ đầu vào ($0.7899\text{ V}$) và hạ góc trễ pha xuống thấp nhất ($33.96^\circ$).
 \end{itemize}

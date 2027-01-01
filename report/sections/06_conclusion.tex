@@ -1,7 +1,7 @@
 \chapter{Kết luận và Hướng phát triển}
 
 \section{Kết luận}
-Báo cáo đã hoàn thành việc xây dựng, kiểm chứng và phân tích hệ thống mô phỏng ADC trên MATLAB/Simulink (\texttt{adc.slx}) thông qua chuỗi kịch bản tự động từ \textbf{T0} đến \textbf{E4}. Toàn bộ kết quả đo đạc phù hợp chặt chẽ với cơ sở lý thuyết về lấy mẫu, lượng tử hóa và bộ lọc tương tự:
+Báo cáo đã hoàn thành việc xây dựng, kiểm chứng và phân tích hệ thống mô phỏng ADC trên MATLAB/Simulink (\texttt{adc.slx}) thông qua chuỗi thí nghiệm từ \textbf{T0} đến \textbf{E4}. Toàn bộ kết quả đo đạc phù hợp chặt chẽ với cơ sở lý thuyết về lấy mẫu, lượng tử hóa và bộ lọc tương tự:
 \begin{itemize}
     \item Mô hình baseline \textbf{T0} thỏa mãn chặt chẽ điều kiện sai số trên toàn bộ $K = 1000$ mẫu ($\max|x - q| = 6.4453\text{ mV} \le \Delta/2$) và miền mã $[39, 216] \subset [0, 255]$.
     \item Thí nghiệm \textbf{E1} làm rõ ba cạm bẫy kinh điển: alias ẩn tại $200\text{ Hz}$ từ nhiễu $800\text{ Hz}$, suy biến biên độ tại $f_s = 2f_0$, và sự khác biệt giữa gai hài lượng tử lặp pha ($1000\text{ Hz}$) với nền nhiễu phẳng rải pha ($970\text{ Hz}$).
@@ -15,5 +15,5 @@ Trong các bước tiếp theo, hệ thống mô phỏng có thể được mở
 \begin{enumerate}
     \item Bổ sung các mô hình phi lý tưởng thực tế cho ADC như INL/DNL, clock jitter và hiện tượng rò điện tích của mạch lấy mẫu và giữ (sample-and-hold, S/H).
     \item Tích hợp chuỗi lọc số FIR và decimation sau ADC cho cấu hình \textit{Oversampling} ở \textbf{E4} để đánh giá trực tiếp độ tăng \texttt{ENOB} theo hệ số oversampling (oversampling ratio, OSR).
-    \item So sánh đáp ứng pha của bộ lọc Butterworth với Chebyshev và Bessel để đánh giá tác động đến tín hiệu xung và closed-loop control (vòng điều khiển kín).
+    \item So sánh đáp ứng pha của bộ lọc Butterworth với Chebyshev và Bessel để đánh giá tác động đến tín hiệu xung và closed-loop control.
 \end{enumerate}
